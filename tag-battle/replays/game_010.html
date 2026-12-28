@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第10試合 · ichinose (C) vs ayu (R) · Seed 1</title>
+  <meta name="description" content="Interactive 2D Tag Battle Simulator Replay Visualizer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>/* Tag Battle Web Visualizer - Premium Dark Theme */
+
+:root {
+  --bg-main: #0b0f19;
+  --bg-card: rgba(22, 30, 49, 0.75);
+  --bg-card-border: rgba(255, 255, 255, 0.08);
+  --bg-card-hover: rgba(30, 41, 67, 0.85);
+
+  --chaser-color: #f43f5e;
+  --chaser-glow: rgba(244, 63, 94, 0.35);
+  --runner-color: #06b6d4;
+  --runner-glow: rgba(6, 182, 212, 0.35);
+  --accent-gold: #f59e0b;
+  --accent-purple: #8b5cf6;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+
+  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-main);
+  background-image: 
+    radial-gradient(at 10% 10%, rgba(244, 63, 94, 0.08) 0px, transparent 50%),
+    radial-gradient(at 90% 90%, rgba(6, 182, 212, 0.08) 0px, transparent 50%);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.app-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-lg);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 24px;
+  background: linear-gradient(135deg, var(--chaser-color), var(--runner-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-text h1 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #ffffff, #cbd5e1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--runner-color);
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+/* Main Layout */
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+/* Arena Section */
+.arena-section {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 16px;
+}
+
+.arena-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: 680px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  background: #0f172a;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.drop-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 15, 25, 0.85);
+  backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  border: 2px dashed var(--runner-color);
+  border-radius: var(--radius-md);
+}
+
+.drop-overlay.active {
+  display: flex;
+}
+
+.drop-message {
+  text-align: center;
+  color: var(--runner-color);
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Controls Panel */
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.turn-display {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.turn-display strong {
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #1e293b;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: all 0.2s;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--runner-color);
+  box-shadow: 0 0 10px var(--runner-color);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+.playback-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-icon {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.btn-icon:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-primary-circle {
+  background: linear-gradient(135deg, var(--runner-color), #3b82f6);
+  border: none;
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+  transition: all 0.2s;
+}
+
+.btn-primary-circle:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.6);
+}
+
+.speed-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.select-dropdown {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+}
+
+.view-toggles {
+  display: flex;
+  gap: 14px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-label input[type="checkbox"] {
+  accent-color: var(--runner-color);
+  cursor: pointer;
+}
+
+/* Sidebar */
+.sidebar {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.section-subtitle {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.stat-box {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-title {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.highlight-cyan {
+  color: var(--runner-color);
+}
+
+.progress-bar-bg {
+  height: 8px;
+  background: #1e293b;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #06b6d4, #10b981);
+  border-radius: 4px;
+  transition: width 0.15s ease-out;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.metric-card {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.outcome-badge {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.outcome-badge.chaser-win {
+  background: rgba(244, 63, 94, 0.2);
+  color: var(--chaser-color);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+}
+
+.outcome-badge.runner-win {
+  background: rgba(6, 182, 212, 0.2);
+  color: var(--runner-color);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+/* Leaderboard */
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.leaderboard-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.leaderboard-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chaser-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--chaser-color);
+  box-shadow: 0 0 6px var(--chaser-color);
+}
+
+.leaderboard-kills {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--chaser-color);
+}
+
+/* Capture Events List */
+.events-list {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.events-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.events-list::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 2px;
+}
+
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(244, 63, 94, 0.05);
+  border-left: 2px solid var(--chaser-color);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.event-turn {
+  color: var(--text-muted);
+}
+
+.event-text strong {
+  color: var(--chaser-color);
+}
+
+.event-text span {
+  color: var(--runner-color);
+}
+
+.empty-state {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 16px 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">
+          <h1>TAG BATTLE</h1>
+          <span class="badge">第10試合 · ichinose (C) vs ayu (R) · Seed 1</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <label for="json-file-input" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Load JSON Log
+        </label>
+        <input type="file" id="json-file-input" accept=".json" style="display: none;">
+        <button id="btn-screenshot" class="btn btn-ghost" title="Save Frame as PNG">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          Snapshot
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Arena / Canvas Card -->
+      <section class="arena-section card">
+        <div class="arena-wrapper">
+          <canvas id="game-canvas" width="800" height="800"></canvas>
+          <div id="drop-overlay" class="drop-overlay">
+            <div class="drop-message">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <p>Drop match JSON log here to load</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline & Playback Controls -->
+        <div class="controls-panel">
+          <!-- Scrubber Timeline -->
+          <div class="timeline-container">
+            <div class="turn-display">
+              <span>Turn <strong id="current-turn-label">0</strong> / <span id="max-turn-label">10000</span></span>
+              <span id="turn-percent-label">0%</span>
+            </div>
+            <input type="range" id="timeline-slider" min="0" max="0" value="0" step="1" class="slider">
+          </div>
+
+          <!-- Buttons & Options -->
+          <div class="playback-controls">
+            <div class="btn-group">
+              <button id="btn-start" class="btn-icon" title="Go to Start (Home)">⏮</button>
+              <button id="btn-prev" class="btn-icon" title="Previous Frame (Left Arrow)">◀</button>
+              <button id="btn-play" class="btn-primary-circle" title="Play/Pause (Space)">▶</button>
+              <button id="btn-next" class="btn-icon" title="Next Frame (Right Arrow)">▶</button>
+              <button id="btn-end" class="btn-icon" title="Go to End (End)">⏭</button>
+            </div>
+
+            <div class="speed-selector">
+              <label for="speed-select">Speed:</label>
+              <select id="speed-select" class="select-dropdown">
+                <option value="0.25" selected>0.25x</option>
+                <option value="0.5">0.5x</option>
+                <option value="1">1.0x (60fps)</option>
+                <option value="2">2.0x</option>
+                <option value="5">5.0x</option>
+                <option value="10">10x</option>
+                <option value="20">20x</option>
+                <option value="999">MAX</option>
+              </select>
+            </div>
+
+            <div class="view-toggles">
+              <label class="toggle-label" title="Show movement trails">
+                <input type="checkbox" id="toggle-trails" checked>
+                <span>Trails</span>
+              </label>
+              <label class="toggle-label" title="Show ID labels">
+                <input type="checkbox" id="toggle-labels" checked>
+                <span>IDs</span>
+              </label>
+              <label class="toggle-label" title="Show capture radius around chasers">
+                <input type="checkbox" id="toggle-radius">
+                <span>Capture Ring</span>
+              </label>
+              <label class="toggle-label" title="Loop playback">
+                <input type="checkbox" id="toggle-loop" checked>
+                <span>Loop</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar / Stats & Log -->
+      <aside class="sidebar card">
+        <h2 class="sidebar-title">Match Statistics</h2>
+
+        <!-- Survival Progress Bar -->
+        <div class="stat-box">
+          <div class="stat-header">
+            <span class="stat-title">Runners Alive</span>
+            <span id="runners-alive-count" class="stat-value highlight-cyan">0 / 0</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="runners-progress-bar" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Key Metrics Grid -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Final Score</span>
+            <span id="metric-score" class="metric-value">-</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Max Speed</span>
+            <span id="metric-speed" class="metric-value">-</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Capture Dist</span>
+            <span id="metric-cap-dist" class="metric-value">-</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Outcome</span>
+            <span id="metric-outcome" class="metric-value outcome-badge">-</span>
+          </div>
+        </div>
+
+        <!-- Chaser Kill Leaderboard -->
+        <div class="leaderboard-section">
+          <h3 class="section-subtitle">Chaser Trophies</h3>
+          <div id="chaser-leaderboard" class="leaderboard-list">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Capture Event Timeline -->
+        <div class="events-section">
+          <h3 class="section-subtitle">Capture Timeline</h3>
+          <div id="capture-events-list" class="events-list">
+            <p class="empty-state">No capture events yet.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="application/json" id="embedded-match-data">{"config":{"field_width":1.0,"field_height":1.0,"num_chasers":5,"num_runners":10,"max_speed":0.02,"capture_distance":0.02,"max_turns":10000,"seed":1,"initial_chasers":null,"initial_runners":null},"score":153,"final_turn":153,"total_runners":10,"captured_runners":10,"surviving_runners":0,"capture_events":[{"turn":28,"chaser_id":0,"runner_id":7,"x":0.0,"y":0.5332256069272221},{"turn":28,"chaser_id":0,"runner_id":8,"x":0.0,"y":0.5275741532743031},{"turn":31,"chaser_id":4,"runner_id":5,"x":0.0,"y":0.4316945353400188},{"turn":47,"chaser_id":1,"runner_id":0,"x":0.24597515656669355,"y":0.782947784223719},{"turn":50,"chaser_id":0,"runner_id":9,"x":0.0,"y":0.9463464716569476},{"turn":69,"chaser_id":1,"runner_id":3,"x":0.0,"y":0.5783182922234595},{"turn":100,"chaser_id":0,"runner_id":4,"x":0.7274103112429156,"y":0.7467632727881399},{"turn":107,"chaser_id":2,"runner_id":2,"x":0.3207577531225955,"y":0.42079154303801286},{"turn":142,"chaser_id":0,"runner_id":1,"x":0.0,"y":0.955914765905599},{"turn":153,"chaser_id":1,"runner_id":6,"x":0.9686433607784661,"y":0.18590078627928097}],"frames":[{"turn":0,"chasers":{"0":[0.13436424411240122,0.8474337369372327],"1":[0.763774618976614,0.2550690257394217],"2":[0.49543508709194095,0.4494910647887381],"3":[0.651592972722763,0.7887233511355132],"4":[0.0938595867742349,0.02834747652200631]},"runners":{"0":[0.8357651039198697,0.43276706790505337],"1":[0.762280082457942,0.0021060533511106927],"2":[0.4453871940548014,0.7215400323407826],"3":[0.22876222127045265,0.9452706955539223],"4":[0.9014274576114836,0.030589983033553536],"5":[0.0254458609934608,0.5414124727934966],"6":[0.9391491627785106,0.38120423768821243],"7":[0.21659939713061338,0.4221165755827173],"8":[0.029040787574867943,0.22169166627303505],"9":[0.43788759365057206,0.49581224138185065]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":1,"chasers":{"0":[0.15214627201186287,0.8382795311397444],"1":[0.7755668742621132,0.27122274714600836],"2":[0.47918107150635353,0.46114468986179935],"3":[0.6393025940628533,0.772945309672897],"4":[0.10017975584631833,0.047322604002481373]},"runners":{"0":[0.8357651039198697,0.43276706790505337],"1":[0.7444232008608231,0.0],"2":[0.4453871940548014,0.7015400323407825],"3":[0.24603807221175383,0.9553452142751588],"4":[0.8814274576114836,0.030589983033553536],"5":[0.024125859927592253,0.5214575525504719],"6":[0.9191491627785106,0.38120423768821243],"7":[0.1965993971306134,0.4221165755827173],"8":[0.03522112746236689,0.20267053594713197],"9":[0.4217072537630731,0.5075679464277001]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":2,"chasers":{"0":[0.1680866993933417,0.8262005090395991],"1":[0.7853073382906273,0.28869052778663995],"2":[0.4627502456213285,0.4725476702062528],"3":[0.6272203860540673,0.7570072969475781],"4":[0.10407680793737892,0.0669392547104784]},"runners":{"0":[0.8391171526372774,0.4524812778413585],"1":[0.7622295158536294,0.00910450996752743],"2":[0.4453871940548014,0.7015400323407825],"3":[0.263687576176012,0.9647497856649796],"4":[0.8614274576114835,0.030589983033553536],"5":[0.0254458609934608,0.5414124727934966],"6":[0.9191491627785106,0.38120423768821243],"7":[0.1765993971306134,0.4221165755827173],"8":[0.029040787574867943,0.22169166627303505],"9":[0.40552691387557416,0.5193236514735495]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":3,"chasers":{"0":[0.1832253065472621,0.8131305980437556],"1":[0.7917981163194063,0.30760797477562657],"2":[0.4462952114362123,0.483915688941576],"3":[0.6132586844568122,0.7426870005641506],"4":[0.10736550399516764,0.08666701378847519]},"runners":{"0":[0.8413127108914459,0.4723575407690101],"1":[0.7622295158536294,0.00910450996752743],"2":[0.46491183750497933,0.7058391703778817],"3":[0.2816847655287578,0.9734705728205071],"4":[0.8414274576114835,0.030589983033553536],"5":[0.045445860993460804,0.5414124727934966],"6":[0.9241592634799483,0.4005647295708769],"7":[0.1565993971306134,0.4221165755827173],"8":[0.022860447687368994,0.24071279659893813],"9":[0.3893465739880752,0.531079356519399]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":4,"chasers":{"0":[0.1969639765242031,0.7985961924052474],"1":[0.7975488296339673,0.32676337339778344],"2":[0.4305264101017724,0.4962179206283459],"3":[0.5980804180804498,0.7296631674184063],"4":[0.1116789295528618,0.1061963343080998]},"runners":{"0":[0.8423442911749971,0.49232807271323165],"1":[0.7622295158536294,0.00910450996752743],"2":[0.4453871940548014,0.7015400323407825],"3":[0.2816847655287578,0.9734705728205071],"4":[0.8214274576114835,0.030589983033553536],"5":[0.06544586099346081,0.5414124727934966],"6":[0.9282756060557662,0.4201347443581931],"7":[0.13659939713061342,0.4221165755827173],"8":[0.016680107799870045,0.2597339269248412],"9":[0.37316623410057626,0.5428350615652484]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":5,"chasers":{"0":[0.21003686623252282,0.7834601574332308],"1":[0.7994089038462807,0.34667668863971857],"2":[0.41479516712400577,0.5085681430706531],"3":[0.5823707764236702,0.7172854794672752],"4":[0.11569078877416424,0.1257898277584381]},"runners":{"0":[0.8422083754920092,0.5123247682138313],"1":[0.7422295158536294,0.00910450996752743],"2":[0.42636319176224957,0.6953933562885094],"3":[0.30000316108759983,0.9814947448874806],"4":[0.8214274576114835,0.05058998303355354],"5":[0.06400516566393616,0.5214661841708038],"6":[0.9314895168426927,0.4398730455118117],"7":[0.12041905724311447,0.43387228062856675],"8":[0.03668010779987005,0.2597339269248412],"9":[0.3569858942130773,0.5545907666110979]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":6,"chasers":{"0":[0.2212881941615205,0.7669251152550519],"1":[0.8022929706377322,0.36646765018135286],"2":[0.39886882091206904,0.5206657253223895],"3":[0.5675402764065991,0.7038669747352398],"4":[0.1163168513974446,0.14578002649661306]},"runners":{"0":[0.8409054273554304,0.5322794325850998],"1":[0.7222295158536294,0.00910450996752743],"2":[0.4080142255950531,0.6874554894268339],"3":[0.30000316108759983,0.9614947448874805],"4":[0.8049529868658509,0.039252075796363584],"5":[0.06347953373255949,0.5014748424468226],"6":[0.9337942237173105,0.45973804189236395],"7":[0.12041905724311447,0.43387228062856675],"8":[0.0304997679123711,0.2787550572507443],"9":[0.34080555432557835,0.5663464716569473]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":7,"chasers":{"0":[0.23273384665040425,0.7505239860529601],"1":[0.8012228084513666,0.386438998480726],"2":[0.38240200281705894,0.5320166680949459],"3":[0.5524371019848885,0.6907561348541573],"4":[0.11696635255599941,0.1657694774206639]},"runners":{"0":[0.8384398902063616,0.5521240144799936],"1":[0.7022295158536294,0.00910450996752743],"2":[0.4080142255950531,0.6874554894268339],"3":[0.30000316108759983,0.9414947448874805],"4":[0.8049529868658509,0.05925207579636359],"5":[0.06387006839254195,0.48148040533217423],"6":[0.9351848703657919,0.47968787539734165],"7":[0.10423871735561552,0.4456279856744162],"8":[0.02431942802487215,0.29777618757664737],"9":[0.3246252144380794,0.5781021767027967]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":8,"chasers":{"0":[0.2458556508915731,0.7354303366116738],"1":[0.7995992769862,0.40637299320284864],"2":[0.3656390537456748,0.5429255423920575],"3":[0.5349388633866848,0.6810704936280776],"4":[0.1189661908439463,0.18566924241480545]},"runners":{"0":[0.8348201722605991,0.571790837965491],"1":[0.7022295158536294,0.00910450996752743],"2":[0.39050850239598817,0.6777991989902156],"3":[0.30000316108759983,0.9214947448874805],"4":[0.7882975161269032,0.048181896020891846],"5":[0.06387006839254195,0.48148040533217423],"6":[0.9356585265167768,0.49968050916150336],"7":[0.10423871735561552,0.4256279856744162],"8":[0.0181390881373732,0.31679731790255045],"9":[0.30844487455058045,0.5898578817486462]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":9,"chasers":{"0":[0.2574267320450841,0.7191174557827441],"1":[0.7974874744836422,0.4262611879472238],"2":[0.3492608715682816,0.5544040069480911],"3":[0.5158419625633534,0.6751284082244636],"4":[0.12105605041509537,0.20555975490123668]},"runners":{"0":[0.8300586178341157,0.5912128333176742],"1":[0.6822295158536293,0.00910450996752743],"2":[0.39050850239598817,0.6777991989902156],"3":[0.31825046199775914,0.9296785554093744],"4":[0.7682975161269032,0.048181896020891846],"5":[0.06387006839254195,0.48148040533217423],"6":[0.9352141941158311,0.5196738161339562],"7":[0.08805837746811657,0.4373836907202656],"8":[0.001958748249874253,0.3285530229483999],"9":[0.2922645346630815,0.6016135867944956]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":10,"chasers":{"0":[0.2664437831444731,0.7012654869985733],"1":[0.7946427941760404,0.44605784912903784],"2":[0.3327925477484866,0.5657527650548785],"3":[0.4966717981501042,0.6694271104450983],"4":[0.12149301710291412,0.2255549808342872]},"runners":{"0":[0.8241714652452671,0.6103237657494578],"1":[0.7008418398095624,0.016421119191108946],"2":[0.39050850239598817,0.6777991989902156],"3":[0.31825046199775914,0.9096785554093744],"4":[0.7682975161269032,0.048181896020891846],"5":[0.06347953373255955,0.5014748424468226],"6":[0.9338528094284757,0.5396256678452711],"7":[0.08805837746811657,0.4173836907202656],"8":[0.0,0.34757415327430297],"9":[0.27608419477558255,0.613369291840345]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":11,"chasers":{"0":[0.2683118320691106,0.6813529182738919],"1":[0.791321829942639,0.4657802018426587],"2":[0.3165375554885355,0.5774050277805868],"3":[0.47674805086138083,0.6676823199203966],"4":[0.12171546797706753,0.24555374368623853]},"runners":{"0":[0.8171787914372917,0.6290584612909348],"1":[0.6808418398095624,0.016421119191108946],"2":[0.37400649891360804,0.6665130051771482],"3":[0.33670701713955753,0.9173785033693986],"4":[0.7682975161269032,0.048181896020891846],"5":[0.06347953373255955,0.5014748424468226],"6":[0.9315772410673551,0.5594940231775861],"7":[0.08187803758061761,0.4364048210461687],"8":[0.0,0.367574153274303],"9":[0.25608419477558253,0.613369291840345]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":12,"chasers":{"0":[0.2679785189248358,0.6613556959080769],"1":[0.7889291807966071,0.4856365668187563],"2":[0.29700940139683896,0.5817237310316744],"3":[0.4567487359751292,0.6675167781415206],"4":[0.1212350864340843,0.26554797369324706]},"runners":{"0":[0.8091044435099557,0.6473530290520193],"1":[0.6808418398095624,0.03642111919110895],"2":[0.37400649891360804,0.6665130051771482],"3":[0.3182504619977591,0.9096785554093745],"4":[0.7682975161269032,0.048181896020891846],"5":[0.063870068392542,0.48148040533217423],"6":[0.9283922839477008,0.5792370169506498],"7":[0.08805837746811655,0.45542595137207176],"8":[0.0,0.387574153274303],"9":[0.23990385488808358,0.6016135867944956]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":13,"chasers":{"0":[0.2673224379623337,0.6413664598603775],"1":[0.7857623921227211,0.5053842616081474],"2":[0.27713392885920674,0.5794953703324544],"3":[0.4367694376887348,0.666607030933074],"4":[0.12093210969178923,0.2855456786889117]},"runners":{"0":[0.7999759573938433,0.6651450791094053],"1":[0.6620683411666403,0.029528956736735057],"2":[0.3586594906955354,0.6537003696764786],"3":[0.3367070171395575,0.9173785033693986],"4":[0.7852956411685454,0.058718283436339724],"5":[0.063870068392542,0.48148040533217423],"6":[0.924304649183829,0.5988130481371403],"7":[0.0718780375806176,0.4671816564179212],"8":[0.0,0.407574153274303],"9":[0.2199038548880836,0.6016135867944956]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":14,"chasers":{"0":[0.24749735945396062,0.6440058276136177],"1":[0.7823258827593377,0.5250868097528768],"2":[0.25714304845789593,0.5788914657203772],"3":[0.41681240184516305,0.6679172676820598],"4":[0.11874397082925121,0.3054256195418984]},"runners":{"0":[0.7898244639446337,0.6823739352747821],"1":[0.6430330645971176,0.02339671403809207],"2":[0.3586594906955354,0.6537003696764786],"3":[0.3367070171395575,0.9173785033693986],"4":[0.7652956411685454,0.058718283436339724],"5":[0.06517594999203241,0.4615248370340679],"6":[0.9193229499479592,0.6181808675213818],"7":[0.0918780375806176,0.4671816564179212],"8":[0.0,0.42757415327430304],"9":[0.1999038548880836,0.6016135867944956]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":15,"chasers":{"0":[0.22815087647836282,0.6389349700456215],"1":[0.7777473925674561,0.5445556933254612],"2":[0.23772780112237007,0.5740906146603717],"3":[0.39682003321119214,0.6673648218445198],"4":[0.11562420384789354,0.3251807974449706]},"runners":{"0":[0.7786845827776141,0.6989808420187025],"1":[0.6237667564836424,0.01803429608814472],"2":[0.34460816533010075,0.6394787472235621],"3":[0.3182504619977591,0.9096785554093745],"4":[0.7652956411685454,0.07871828343633973],"5":[0.06387006839254206,0.48148040533217423],"6":[0.913457683321152,0.6372996646167465],"7":[0.08569769769311865,0.4862027867438243],"8":[0.0,0.44757415327430305],"9":[0.1799038548880836,0.6016135867944956]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":16,"chasers":{"0":[0.20903917786281456,0.6330406527799451],"1":[0.7723920469319062,0.5638253656922607],"2":[0.21870656595601745,0.5679105974479111],"3":[0.3770696659149201,0.664214743803844],"4":[0.11263094517761132,0.3449555389738195]},"runners":{"0":[0.7665943042044839,0.7149091648444332],"1":[0.6043005363783425,0.013450364434499373],"2":[0.331981332748883,0.6239785088807333],"3":[0.3367070171395575,0.9173785033693986],"4":[0.7652956411685454,0.07871828343633973],"5":[0.06347953373255966,0.5014748424468226],"6":[0.9067212081746098,0.6561291536586],"7":[0.0695173578056197,0.4979584917896737],"8":[0.0,0.4675741532743031],"9":[0.15990385488808362,0.6016135867944956]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":17,"chasers":{"0":[0.1908603990062371,0.6247020678110399],"1":[0.7660965427652259,0.5828086906720241],"2":[0.1993390368707746,0.5629207259934274],"3":[0.36151181838926993,0.6516467932800465],"4":[0.11014019520936087,0.36479983701118174]},"runners":{"0":[0.7535948596750799,0.7301045834284516],"1":[0.5846658467375372,0.009652323188997614],"2":[0.32089474441293964,0.6073417469124917],"3":[0.35548869074365197,0.9242474452761691],"4":[0.7652956411685454,0.09871828343633973],"5":[0.06347953373255966,0.5014748424468226],"6":[0.8991277191279452,0.6746296584915891],"7":[0.05333701791812076,0.5097141968355232],"8":[0.0,0.4875741532743031],"9":[0.14372351500058467,0.5898578817486462]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":18,"chasers":{"0":[0.17627322178550567,0.6110194415744223],"1":[0.7590141902575379,0.6015127085012727],"2":[0.18106257693801123,0.5547984718527288],"3":[0.3483939481787376,0.6365497246526729],"4":[0.10684195913937072,0.38452600336013604]},"runners":{"0":[0.7397305811658553,0.7445152768689228],"1":[0.5648944021348851,0.006646307068359725],"2":[0.31145003220736733,0.5897209722112329],"3":[0.37455808825251447,0.9302717049766066],"4":[0.7652956411685454,0.09871828343633973],"5":[0.06347953373255966,0.5014748424468226],"6":[0.8906932166392918,0.6927621961724038],"7":[0.03715667803062181,0.5214699018813727],"8":[0.0,0.5075741532743031],"9":[0.12372351500058466,0.5898578817486462]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":19,"chasers":{"0":[0.1565332710568873,0.6078047339311492],"1":[0.7518144316510189,0.6201718477099247],"2":[0.16208506320203334,0.5484854715833822],"3":[0.33528450573453045,0.621445337250265],"4":[0.1038656028261129,0.40430329597304265]},"runners":{"0":[0.7250487499946408,0.7580921004104046],"1":[0.5450181380349975,0.00443717148519579],"2":[0.3037337767714541,0.5712777162143556],"3":[0.39387724224656334,0.9354392880909408],"4":[0.7452956411685454,0.09871828343633973],"5":[0.06347953373255966,0.5014748424468226],"6":[0.8814354732902807,0.7104885591118537],"7":[0.01715667803062181,0.5214699018813727],"8":[0.0,0.5275741532743031],"9":[0.10754317511308571,0.5781021767027967]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":20,"chasers":{"0":[0.14036619670950026,0.5960307920659088],"1":[0.7439352889323727,0.6385544239716788],"2":[0.14344284414087136,0.5412420146410343],"3":[0.32435961846093087,0.6046928198854287],"4":[0.09952353984301159,0.4238262693390743]},"runners":{"0":[0.7095994355772718,0.770788753042097],"1":[0.5250691592102638,0.003028484705389023],"2":[0.2978167138051353,0.5521810501291138],"3":[0.41340768803779193,0.9397399058936766],"4":[0.7252956411685454,0.09871828343633973],"5":[0.06347953373255966,0.5014748424468226],"6":[0.8713739963369251,0.7277713955831728],"7":[0.000976338143122861,0.5332256069272221],"8":[0.0,0.5275741532743031],"9":[0.08754317511308571,0.5781021767027967]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":21,"chasers":{"0":[0.120749337871121,0.5921347877903591],"1":[0.7352302184109855,0.6565605825630518],"2":[0.12466729781031939,0.534351524093236],"3":[0.3142643768920904,0.5874276498119323],"4":[0.09312471863631734,0.4427750182994875]},"runners":{"0":[0.693435324675973,0.7825619353980745],"1":[0.5050796878842034,0.002422522084519596],"2":[0.2937530856276242,0.5326060350396293],"3":[0.43311054025346485,0.9431649957985813],"4":[0.7252956411685454,0.09871828343633973],"5":[0.06347953373255966,0.5014748424468226],"6":[0.8605299866053229,0.744574288426912],"7":[0.0,0.5332256069272221],"8":[0.0,0.5275741532743031],"9":[0.07136283522558676,0.5663464716569473]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":22,"chasers":{"0":[0.10503685222619324,0.5797607102547228],"1":[0.7258238933940342,0.6742105414773235],"2":[0.10606855066800043,0.526997164519753],"3":[0.30576319622581943,0.5693243372067923],"4":[0.08591521490077571,0.4614303943580721]},"runners":{"0":[0.6766115417218111,0.7933714974210169],"1":[0.5050796878842034,0.022422522084519596],"2":[0.2915801439325435,0.5127321171040942],"3":[0.45294657025740315,0.9457077384069054],"4":[0.7252956411685454,0.09871828343633973],"5":[0.06347953373255966,0.5014748424468226],"6":[0.8489262938187887,0.7608618317865781],"7":[0.0,0.5332256069272221],"8":[0.0,0.5275741532743031],"9":[0.05136283522558675,0.5663464716569473]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":23,"chasers":{"0":[0.08597598053521723,0.573704046950547],"1":[0.716159641375475,0.6917206023830365],"2":[0.09281326198948293,0.5120206054339961],"3":[0.29843446552084213,0.5507154762461123],"4":[0.0847009701257801,0.4813935005699419]},"runners":{"0":[0.6591854608239717,0.8031805752858592],"1":[0.5050796878842034,0.0424225220845196],"2":[0.2913178082978539,0.49274148255355077],"3":[0.43311054025346485,0.9431649957985813],"4":[0.7052956411685454,0.09871828343633973],"5":[0.06347953373255966,0.5014748424468226],"6":[0.8605299866053229,0.7445742884269121],"7":[0.0,0.5332256069272221],"8":[0.0,0.5275741532743031],"9":[0.03136283522558675,0.5663464716569473]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":24,"chasers":{"0":[0.06873668871959374,0.5635646772612726],"1":[0.7050827187450175,0.7083729831449233],"2":[0.07955797331096542,0.49704404634823923],"3":[0.29212769323423127,0.5317358918638125],"4":[0.0834867253507845,0.5013566067818117]},"runners":{"0":[0.6412165101069633,0.8119557171164117],"1":[0.5050796878842034,0.062422522084519594],"2":[0.292968483581053,0.4728173875721459],"3":[0.41340768803779193,0.9397399058936766],"4":[0.7052956411685454,0.09871828343633973],"5":[0.04347953373255965,0.5014748424468226],"6":[0.8713739963369251,0.7277713955831729],"7":[0.0,0.5332256069272221],"8":[0.0,0.5275741532743031],"9":[0.011362835225586749,0.5663464716569473]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":25,"chasers":{"0":[0.051104257154280554,0.5541255376238614],"1":[0.6875161740263028,0.7179341811161715],"2":[0.06027669659334364,0.5023574603297107],"3":[0.28789417633987835,0.5121890932843718],"4":[0.06348707458224344,0.5014747978829781]},"runners":{"0":[0.6227659690430188,0.8196669970662178],"1":[0.5050796878842034,0.062422522084519594],"2":[0.29651703787360123,0.45314247836901506],"3":[0.39387724224656334,0.9354392880909408],"4":[0.6852956411685454,0.09871828343633973],"5":[0.043982146878772166,0.5214669260955167],"6":[0.8814354732902807,0.7104885591118537],"7":[0.0,0.5332256069272221],"8":[0.0,0.5275741532743031],"9":[0.0,0.5663464716569473]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":26,"chasers":{"0":[0.05823792461560272,0.5354410309792835],"1":[0.6685566091365522,0.7243008834958446],"2":[0.06426071505284657,0.5219566337029512],"3":[0.2846086216302138,0.49246081078817355],"4":[0.06398179103876483,0.5214686783374484]},"runners":{"0":[0.6038967594708481,0.8262881173746012],"1":[0.5050796878842034,0.062422522084519594],"2":[0.3019309412166699,0.43389711684186993],"3":[0.39387724224656334,0.9154392880909408],"4":[0.6669545136565861,0.09074741167094258],"5":[0.023982146878772165,0.5214669260955167],"6":[0.8713739963369251,0.7277713955831728],"7":[0.0,0.5332256069272221],"8":[0.0,0.5275741532743031],"9":[0.0,0.5663464716569473]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":27,"chasers":{"0":[0.03827140831290199,0.5342842134768286],"1":[0.6499422381571389,0.7316156078953538],"2":[0.044419878684707925,0.5244748100694409],"3":[0.286229954419454,0.47252663711614656],"4":[0.04613809412227856,0.5124352692161599]},"runners":{"0":[0.5846732310134336,0.8317964980498596],"1":[0.5050796878842034,0.062422522084519594],"2":[0.30916056380658863,0.415257727181102],"3":[0.37462193110372966,0.9100392440273788],"4":[0.6482716073660334,0.08361433606158702],"5":[0.023500627320175493,0.5014741919369283],"6":[0.8713739963369251,0.7077713955831728],"7":[0.0,0.5332256069272221],"8":[0.0,0.5275741532743031],"9":[0.0,0.5663464716569473]},"captured_this_turn":[],"active_runners_count":10,"is_finished":false},{"turn":28,"chasers":{"0":[0.01830489201020126,0.5331273959743738],"1":[0.6309180138674405,0.7377864174188483],"2":[0.043633920962334344,0.5044902592749235],"3":[0.28766738930972074,0.4525783594727949],"4":[0.04178248408985049,0.4929153137539819]},"runners":{"0":[0.5651609416266555,0.8361733538737601],"1":[0.5250660747875524,0.06311151960412315],"2":[0.31813963095631337,0.39739517857124956],"3":[0.3556393511722748,0.9037472537030319],"4":[0.6292851687674541,0.0773336589919762],"5":[0.007320287432676546,0.4897184868910789],"6":[0.8612025259602241,0.7249896291338589],"9":[0.0,0.5663464716569473]},"captured_this_turn":[{"turn":28,"chaser_id":0,"runner_id":7,"x":0.0,"y":0.5332256069272221},{"turn":28,"chaser_id":0,"runner_id":8,"x":0.0,"y":0.5275741532743031}],"active_runners_count":8,"is_finished":false},{"turn":29,"chasers":{"0":[0.01932412889946576,0.5531014079940848],"1":[0.6136043011325678,0.747798178069918],"2":[0.04299818084040027,0.5244801525837275],"3":[0.3020716583273299,0.43870330869565016],"4":[0.03345034819103215,0.4747335781007605]},"runners":{"0":[0.5454264340271422,0.8394037584647266],"1":[0.545000113427106,0.06471291978807686],"2":[0.32878583064223643,0.38047321881577034],"3":[0.33697079469784735,0.8965770038986763],"4":[0.6100340657036633,0.07191823786914014],"5":[0.008143163948706511,0.46973679599182494],"6":[0.841202525960224,0.7249896291338589],"9":[0.0,0.5863464716569473]},"captured_this_turn":[],"active_runners_count":8,"is_finished":false},{"turn":30,"chasers":{"0":[0.005506203907951226,0.5675604864200731],"1":[0.5953003293067569,0.7558582410597414],"2":[0.05412135679172331,0.5078586316919466],"3":[0.3153891850858198,0.42378206608530083],"4":[0.024028623859815246,0.4570918346884286]},"runners":{"0":[0.5255370087617934,0.8414766951812449],"1":[0.545000113427106,0.06471291978807686],"2":[0.3410015680668954,0.36464697324423967],"3":[0.33697079469784735,0.8765770038986763],"4":[0.6100340657036633,0.09191823786914015],"5":[0.001962824061207566,0.45071566566592186],"6":[0.8517995729148191,0.7080301839550684],"9":[0.0,0.6063464716569473]},"captured_this_turn":[],"active_runners_count":8,"is_finished":false},{"turn":31,"chasers":{"0":[0.004387560522817641,0.587529177838814],"1":[0.5769631964933365,0.7638425732286194],"2":[0.07307242139328408,0.514250591521879],"3":[0.3294359383357061,0.40954518710369786],"4":[0.007181779669668195,0.44631297385655455]},"runners":{"0":[0.5055604946928763,0.8423850946918912],"1":[0.5648401733392969,0.06722337825478197],"2":[0.35467486032042705,0.3500615226626458],"3":[0.31881780365782486,0.8681871445004301],"4":[0.5906077592199384,0.08717018740375904],"6":[0.8517995729148191,0.7080301839550684],"9":[0.0,0.6263464716569473]},"captured_this_turn":[{"turn":31,"chaser_id":4,"runner_id":5,"x":0.0,"y":0.4316945353400188}],"active_runners_count":7,"is_finished":false},{"turn":32,"chasers":{"0":[0.005645734132805576,0.6074895635857661],"1":[0.5595060228870842,0.7736020347753014],"2":[0.08999607902637552,0.524908443665623],"3":[0.3448619630819322,0.39681578175510357],"4":[0.02263513033527123,0.43361675578951164]},"runners":{"0":[0.48556501768140914,0.8421258590838564],"1":[0.5845448203267569,0.07063765213541373],"2":[0.3696803629393143,0.3368505733828561],"3":[0.30109511766086494,0.8589228460664073],"4":[0.5906077592199384,0.08717018740375904],"6":[0.8517995729148191,0.7080301839550684],"9":[0.0,0.6463464716569474]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":33,"chasers":{"0":[0.007129856216716085,0.6274344221122147],"1":[0.5405248884623968,0.7799041404513392],"2":[0.10625476418470926,0.5365555530461593],"3":[0.36014071172012824,0.383909975307972],"4":[0.04097131382094607,0.42563024371103425]},"runners":{"0":[0.46561876825769044,0.8406998724277519],"1":[0.5845448203267569,0.07063765213541373],"2":[0.3858805189518567,0.3251352315232307],"3":[0.30109511766086494,0.8389228460664073],"4":[0.6100340657036633,0.09191823786914016],"6":[0.8615543535022596,0.6905726801065458],"9":[0.0,0.6663464716569474]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":34,"chasers":{"0":[0.008680260209593513,0.6473742377447342],"1":[0.5209886858693147,0.7841862880716408],"2":[0.12233854849412631,0.5484430204925143],"3":[0.3758870819211556,0.3715790456799108],"4":[0.06006104895431933,0.41966517769818457]},"runners":{"0":[0.44578976907128703,0.838111997762665],"1":[0.6040729029899453,0.07494861102318578],"2":[0.40312681987694865,0.3150228928164933],"3":[0.2841111631735274,0.8283654335307106],"4":[0.6100340657036633,0.09191823786914016],"6":[0.8704435131643246,0.6726589137400721],"9":[0.0,0.6863464716569474]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":35,"chasers":{"0":[0.01025332523854062,0.6673122784311885],"1":[0.501314676156739,0.7877825836420129],"2":[0.13749525449870406,0.5614919385737498],"3":[0.39161781555244946,0.3592281744790084],"4":[0.07964754558649692,0.4156192971169395]},"runners":{"0":[0.4261456429135449,0.8343710605117481],"1":[0.6233836386681808,0.08014725186456934],"2":[0.4212611671164597,0.3066062581021051],"3":[0.2676862701632233,0.816957692339883],"4":[0.6100340657036633,0.11191823786914017],"6":[0.8784457697824668,0.6543317733753647],"9":[0.0,0.7063464716569474]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":36,"chasers":{"0":[0.012286732084948564,0.6872086413298939],"1":[0.481375104995442,0.7893361285894076],"2":[0.15221018547734622,0.5750370781556735],"3":[0.40761288359186126,0.3472216013453208],"4":[0.099506074171211,0.41324467242025714]},"runners":{"0":[0.40675338210373607,0.8294898183848978],"1":[0.6233836386681808,0.08014725186456934],"2":[0.4401173212611954,0.2999624835282222],"3":[0.25186297220918463,0.8047291637556848],"4":[0.6100340657036633,0.11191823786914017],"6":[0.8584457697824668,0.6543317733753647],"9":[0.0,0.7263464716569474]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":37,"chasers":{"0":[0.014585408287566767,0.7070761043716492],"1":[0.4614012401160868,0.7903582449141285],"2":[0.1659547498409028,0.5895659098518579],"3":[0.4241177605352619,0.3359260696144459],"4":[0.11949224179344536,0.4125009629501337]},"runners":{"0":[0.3876791200253028,0.8234849178711651],"1":[0.6424366986105946,0.08622271776136836],"2":[0.4595224260245026,0.2951524732534225],"3":[0.25186297220918463,0.8047291637556848],"4":[0.6291324887239833,0.11784852470542306],"6":[0.8658809145083894,0.6357675312681009],"9":[0.0,0.7463464716569475]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":38,"chasers":{"0":[0.016612077072173794,0.7269731547469561],"1":[0.4414302214682221,0.7914345414191117],"2":[0.17926869360324169,0.6044903495898607],"3":[0.44155235752165634,0.326126333499529],"4":[0.13949081158553128,0.4127401412749637]},"runners":{"0":[0.36898790559132855,0.8163768374692719],"1":[0.6424366986105946,0.08622271776136836],"2":[0.4792985928334648,0.2922203211320775],"3":[0.2676862701632233,0.8169576923398831],"4":[0.6479135320876828,0.12471805700351457],"6":[0.8723553321387942,0.61684679189408],"9":[0.0,0.7663464716569475]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":39,"chasers":{"0":[0.018112896558816836,0.7469167637701122],"1":[0.42148373335195755,0.7928965988146053],"2":[0.1931010997229753,0.6189355751311514],"3":[0.45968814459931423,0.31769465353205767],"4":[0.15949031768093588,0.4128806970997241]},"runners":{"0":[0.3507434814083761,0.8081898178498326],"1":[0.6611922921991329,0.09316232064438412],"2":[0.49926453155157857,0.2911929065014959],"3":[0.25186297220918463,0.8047291637556848],"4":[0.6291324887239833,0.11784852470542312],"6":[0.8778520222011268,0.597619237175105],"9":[0.0,0.7863464716569475]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":40,"chasers":{"0":[0.02007772923156334,0.7668200155790028],"1":[0.40149247233049684,0.7923054281355066],"2":[0.20630669638124782,0.6339559684981382],"3":[0.4783764302139371,0.3105708918300999],"4":[0.17945669037048637,0.4140399906872044]},"runners":{"0":[0.3330080663952196,0.7989517791874492],"1":[0.6611922921991329,0.09316232064438412],"2":[0.5192372123839097,0.2920796477762987],"3":[0.23668224501194202,0.7917115145347333],"4":[0.6479135320876828,0.12471805700351463],"6":[0.8578520222011268,0.597619237175105],"9":[0.0,0.8063464716569475]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":41,"chasers":{"0":[0.023518166615414,0.7865218781967301],"1":[0.38185837190704996,0.7884972657752595],"2":[0.2160122483958567,0.6514431712502001],"3":[0.4974933846832465,0.3046936431695146],"4":[0.19919961276937984,0.4172363972870084]},"runners":{"0":[0.31584214359780594,0.7886942259446033],"1":[0.6796112500477178,0.10095156777131709],"2":[0.539033543729876,0.29487241610885306],"3":[0.23668224501194202,0.7917115145347333],"4":[0.6663310360625931,0.13250995094259277],"6":[0.8625929314985727,0.5781917597151802],"9":[0.0,0.8263464716569475]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":42,"chasers":{"0":[0.026696412506991285,0.8062677322692354],"1":[0.36207640811622205,0.785552115765774],"2":[0.22506076486043478,0.669279212004534],"3":[0.5172326146955861,0.3014745130820611],"4":[0.2188187541678036,0.42112089092050226]},"runners":{"0":[0.2993042539240588,0.7774521394320579],"1":[0.6976551058040198,0.10957419199356805],"2":[0.5584720506026083,0.29954560990724677],"3":[0.23668224501194202,0.7917115145347333],"4":[0.6479135320876828,0.12471805700351468],"6":[0.8662799518307748,0.5585370151863794],"9":[0.0,0.8463464716569475]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":43,"chasers":{"0":[0.02865905682294639,0.8261711999894356],"1":[0.342402618431513,0.7819546167120098],"2":[0.23502283790751324,0.6866215619204097],"3":[0.5371755536969025,0.2999648164271753],"4":[0.2383866674619489,0.4252557148965395]},"runners":{"0":[0.28345079650195226,0.7652638585121725],"1":[0.7152861764830073,0.1190121857287284],"2":[0.577374538228649,0.3060563895276903],"3":[0.23668224501194202,0.7917115145347333],"4":[0.6663310360625931,0.13250995094259282],"6":[0.8625929314985727,0.5781917597151802],"9":[0.0,0.8663464716569476]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":44,"chasers":{"0":[0.030204419613728963,0.8461114069553841],"1":[0.3226780856362764,0.778646625477191],"2":[0.24333583793809088,0.704812054780462],"3":[0.5571751585396979,0.3000905388676366],"4":[0.2577907865490255,0.430101348235387]},"runners":{"0":[0.26833583634169145,0.7521709488519666],"1":[0.7324676411645035,0.12924583856781174],"2":[0.5955677255776002,0.3143450699898972],"3":[0.23668224501194202,0.7917115145347333],"4":[0.6843397344175349,0.14120505573692393],"6":[0.8625929314985727,0.5781917597151802],"9":[0.0,0.8863464716569476]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":45,"chasers":{"0":[0.03093146565603383,0.8660981876879675],"1":[0.30277437429412946,0.7766864533397271],"2":[0.2494229492969762,0.7238632247000373],"3":[0.5769679857418976,0.3029617740276096],"4":[0.27675209857441396,0.4364628454078975]},"runners":{"0":[0.26833583634169145,0.7521709488519666],"1":[0.7491636178903971,0.14025377843868658],"2":[0.6128848338469878,0.32433566811538084],"3":[0.23668224501194202,0.7917115145347333],"4":[0.6843397344175349,0.16120505573692392],"6":[0.8578520222011268,0.597619237175105],"9":[0.0,0.9063464716569476]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":46,"chasers":{"0":[0.03137258323105152,0.8860933224783362],"1":[0.28375917192655087,0.7828850079228564],"2":[0.2512488904597179,0.7437796987572143],"3":[0.5966661560540272,0.3064232890650367],"4":[0.29599696448790336,0.44190666171374526]},"runners":{"0":[0.2621554964541925,0.7711920791778696],"1":[0.7291636178903971,0.14025377843868658],"2":[0.6291671153405403,0.3359365990729948],"3":[0.23668224501194202,0.7917115145347333],"4":[0.6843397344175349,0.18120505573692391],"6":[0.8520710035561839,0.6167629809272899],"9":[0.0,0.9263464716569476]},"captured_this_turn":[],"active_runners_count":7,"is_finished":false},{"turn":47,"chasers":{"0":[0.03064544829860507,0.9060800999772232],"1":[0.26474396955897234,0.7890835625059859],"2":[0.24486461483576777,0.7627333534115925],"3":[0.61619455399828,0.3107408895248871],"4":[0.31503348304240786,0.448039439332737]},"runners":{"1":[0.7457738170367818,0.15139056445439109],"2":[0.6442653087244982,0.3490415159464135],"3":[0.23668224501194202,0.7917115145347333],"4":[0.7013732660353246,0.19168171981036952],"6":[0.8520710035561839,0.6167629809272899],"9":[0.0,0.9263464716569476]},"captured_this_turn":[{"turn":47,"chaser_id":1,"runner_id":0,"x":0.24597515656669355,"y":0.782947784223719}],"active_runners_count":6,"is_finished":false},{"turn":48,"chasers":{"0":[0.010646203772623593,0.9062539343524196],"1":[0.24572876719139375,0.7952821170891152],"2":[0.252416971863111,0.7812525840471114],"3":[0.6355077446436591,0.3159371061384667],"4":[0.3345981060547129,0.4438890747238884]},"runners":{"1":[0.7618437549337378,0.163293665496982],"2":[0.6580410073214719,0.36353028462715187],"3":[0.22050190512444307,0.8034672195805828],"4":[0.717812971938481,0.20306757767439482],"6":[0.8452666782954814,0.6355673490147599],"9":[0.0,0.9263464716569476]},"captured_this_turn":[],"active_runners_count":6,"is_finished":false},{"turn":49,"chasers":{"0":[0.01908707253053081,0.9243854465511245],"1":[0.2283451820157141,0.785392174397679],"2":[0.23256920716484286,0.7837155571452553],"3":[0.6545801305281246,0.3219574131633652],"4":[0.3544603390300549,0.4415456368149103]},"runners":{"1":[0.7773381065623874,0.1759369161094595],"2":[0.6703679278985577,0.3792700850961802],"3":[0.20612484235986778,0.7895667973387538],"4":[0.7013732660353246,0.19168171981036952],"6":[0.852071003556184,0.6167629809272899],"9":[0.0,0.9463464716569476]},"captured_this_turn":[],"active_runners_count":6,"is_finished":false},{"turn":50,"chasers":{"0":[0.001650712181695626,0.934182044827341],"1":[0.21505731536433823,0.7704445123779766],"2":[0.21620863329014897,0.7722120088887092],"3":[0.6738674269235472,0.3272489344715636],"4":[0.374295923873012,0.4389864232759787]},"runners":{"1":[0.7773381065623874,0.1759369161094595],"2":[0.6811330683186037,0.3961166289985746],"3":[0.1861248423598678,0.7895667973387538],"4":[0.6843397344175349,0.18120505573692397],"6":[0.8452666782954814,0.6355673490147599]},"captured_this_turn":[{"turn":50,"chaser_id":0,"runner_id":9,"x":0.0,"y":0.9463464716569476}],"active_runners_count":5,"is_finished":false},{"turn":51,"chasers":{"0":[0.018367443296749768,0.9232024774029394],"1":[0.20304543897776087,0.754453426558884],"2":[0.2259904573737243,0.789656661868863],"3":[0.6931721918264869,0.3324763671150535],"4":[0.39302953838092036,0.43198273228700107]},"runners":{"1":[0.7618437549337379,0.16329366549698193],"2":[0.6902377434423164,0.4139154823495703],"3":[0.17291250952332676,0.7745547637144782],"4":[0.6667626069358008,0.17166847988534417],"6":[0.8374588234270224,0.6539776858877119]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":52,"chasers":{"0":[0.03272527092295237,0.9092793748084652],"1":[0.18304634957516444,0.7546442748414409],"2":[0.2129492911016225,0.7744932855211166],"3":[0.7129824554713172,0.3352247219542832],"4":[0.4119859324555284,0.4256065952363908]},"runners":{"1":[0.745773817036782,0.15139056445439103],"2":[0.6975984897849903,0.43250348124663884],"3":[0.16041747428026887,0.758940635919604],"4":[0.6486937164401005,0.16310011447901024],"6":[0.8286701327525148,0.671940481261771]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":53,"chasers":{"0":[0.044833059343983864,0.893360786317285],"1":[0.16414428916134147,0.7481088244275684],"2":[0.23187586266413598,0.7680291623099568],"3":[0.7232306230197655,0.3523995600000679],"4":[0.43070487202803903,0.41856377610761175]},"runners":{"1":[0.7291636178903973,0.14025377843868653],"2":[0.7031478306347769,0.4517102276096097],"3":[0.14041747428026888,0.758940635919604],"4":[0.6667626069358007,0.17166847988534417],"6":[0.8189261509070471,0.6894035256474929]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":54,"chasers":{"0":[0.05722087008819387,0.8776591257374089],"1":[0.14799152245484276,0.7599023874059658],"2":[0.2517398565809372,0.7657006980793354],"3":[0.716270335275904,0.37114934385275944],"4":[0.4495524174678831,0.4118727350157477]},"runners":{"1":[0.7120496701184764,0.1299077883892948],"2":[0.7068348946185797,0.47135965123723683],"3":[0.12423713439276993,0.7706963409654535],"4":[0.6486937164401004,0.1631001144790103],"6":[0.8082551991127185,0.7063160620990605]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":55,"chasers":{"0":[0.06926645577158574,0.8616934166850659],"1":[0.13382109678173026,0.7740161762751105],"2":[0.270416338234674,0.75854604693217],"3":[0.727198515100585,0.38789971357164726],"4":[0.4685189888585185,0.40552693564262454]},"runners":{"1":[0.6920496701184764,0.1299077883892948],"2":[0.7086258820451148,0.49127162386067624],"3":[0.10805679450527098,0.7824520460113029],"4":[0.6667626069358006,0.17166847988534423],"6":[0.8082551991127185,0.7063160620990605]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":56,"chasers":{"0":[0.0742102779510729,0.8423140817569109],"1":[0.11580039278730943,0.7826910957298067],"2":[0.2878206607244198,0.7486926435265985],"3":[0.7263526927721116,0.40788182018202884],"4":[0.48718025694150663,0.3983326967297965]},"runners":{"1":[0.6920496701184764,0.1299077883892948],"2":[0.7085043747501257,0.5112636103976833],"3":[0.09187645461777202,0.7942077510571524],"4":[0.6486937164401003,0.16310011447901035],"6":[0.796688292862021,0.7226289337411127]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":57,"chasers":{"0":[0.07502709859992499,0.8223307686175036],"1":[0.09850199319909306,0.7927292913687846],"2":[0.30583972925392466,0.740014327484358],"3":[0.7297253877746533,0.42759539237024047],"4":[0.5058866607814931,0.39125664872435323]},"runners":{"1":[0.6920496701184764,0.14990778838929478],"2":[0.7064714866033683,0.5311523422703136],"3":[0.07187645461777202,0.7942077510571524],"4":[0.6301863459308167,0.15552522660431778],"6":[0.7842590517702331,0.7382947266449114]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":58,"chasers":{"0":[0.06630314649235924,0.8043337505415862],"1":[0.07905464255799134,0.7880601851328931],"2":[0.3234861432628831,0.7306013538508862],"3":[0.7277224373225396,0.44749484435984],"4":[0.5232826612558198,0.3813885603837866]},"runners":{"1":[0.6742812527496542,0.1407317473487233],"2":[0.7025458532976531,0.5507554974466536],"3":[0.06086926977384027,0.7775106712611168],"4":[0.6486937164401003,0.16310011447901035],"6":[0.7710036018588382,0.7532679076385744]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":59,"chasers":{"0":[0.06738500746285488,0.7843630325564831],"1":[0.0723450509914535,0.7692192355546409],"2":[0.34136096830520385,0.7216296968296652],"3":[0.7274830596165582,0.4674934117663789],"4":[0.5403753092648174,0.3710038897563419]},"runners":{"1":[0.6920496701184764,0.1499077883892947],"2":[0.6967634615135502,0.5698933718054675],"3":[0.04468892988634132,0.7657549662152674],"4":[0.6486937164401003,0.16310011447901035],"6":[0.7710036018588382,0.7532679076385744]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":60,"chasers":{"0":[0.05000757433195891,0.774462284211977],"1":[0.05268551549584817,0.7655446384206636],"2":[0.35990493407062596,0.7141382794944172],"3":[0.7274473571003689,0.48749337989961194],"4":[0.5570141230243412,0.3599065983446559]},"runners":{"1":[0.6742812527496542,0.1407317473487233],"2":[0.6891773190258212,0.5883905265021899],"3":[0.0349370889597993,0.7482949081454093],"4":[0.6667626069358005,0.17166847988534428],"6":[0.7569604705539865,0.7675049566508236]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":61,"chasers":{"0":[0.04323512159196367,0.7556438389020017],"1":[0.0434839239341712,0.7477870847397065],"2":[0.3784486029023607,0.7066461271829017],"3":[0.725758296321263,0.5074219291113455],"4":[0.5732233520081854,0.3481907588207761]},"runners":{"1":[0.6920496701184764,0.1499077883892947],"2":[0.679856968775746,0.6060773962346928],"3":[0.025854482240803167,0.730477549069288],"4":[0.6667626069358005,0.19166847988534427],"6":[0.7369604705539865,0.7675049566508236]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":62,"chasers":{"0":[0.03880118949046503,0.7751461527677793],"1":[0.03164881440339629,0.7316647343405072],"2":[0.3973402687830709,0.7000806903922827],"3":[0.7197010389609922,0.5264826120285824],"4":[0.5860096587903807,0.3328118655292682]},"runners":{"1":[0.6920496701184764,0.16990778838929468],"2":[0.6688878513638927,0.6227918436656905],"3":[0.017454179769912592,0.7123285284991044],"4":[0.6840735266254527,0.20167965177697422],"6":[0.7515526590019364,0.7538314917164166]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":63,"chasers":{"0":[0.04009437807925492,0.7551880049761173],"1":[0.021620717243894215,0.7143604785818914],"2":[0.416458979976042,0.6942091588782942],"3":[0.7148491670211298,0.5458851721348976],"4":[0.600179919619974,0.31869791115704166]},"runners":{"1":[0.709065523427687,0.18041346888116588],"2":[0.6563705218074257,0.6383806457522334],"3":[0.009748269739141502,0.6938739632141389],"4":[0.7007854018700473,0.21266167021414945],"6":[0.7369604705539865,0.7675049566508236]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":64,"chasers":{"0":[0.05823567384830628,0.7467681838485755],"1":[0.012948501549997243,0.6963384732839639],"2":[0.43584543927359665,0.6892933480698663],"3":[0.7111011698493568,0.5655308463966883],"4":[0.6169082337947259,0.3077359996051821]},"runners":{"1":[0.7255081126322835,0.1917954654848706],"2":[0.6424197277420153,0.6527008983569578],"3":[0.0027478410968245215,0.6751404096782176],"4":[0.7168438459458913,0.2245787955809626],"6":[0.7515526590019364,0.7538314917164166]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":65,"chasers":{"0":[0.07071006175635107,0.7311352171973085],"1":[0.005357435591318789,0.6778350758226599],"2":[0.45553769924449145,0.6857983663476402],"3":[0.7054808587566284,0.5847249106672109],"4":[0.6347027371366045,0.2986060680163983]},"runners":{"1":[0.7413323516462228,0.20402256841514732],"2":[0.627163357518568,0.6656213262648762],"3":[0.0,0.6561548258244667],"4":[0.732196598639926,0.23739224507207002],"6":[0.7369604705539865,0.7675049566508236]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":66,"chasers":{"0":[0.08055140987850305,0.7137240751572637],"1":[0.0034656178383976823,0.6579247512248606],"2":[0.4753500612654803,0.6830651793527057],"3":[0.7021146248130031,0.6044395871554717],"4":[0.6534074956086336,0.29152567180551753]},"runners":{"1":[0.7564948499187301,0.21706125057915732],"2":[0.6107412678376808,0.6770234865966513],"3":[0.0,0.6369550219318072],"4":[0.746793696324104,0.25106031890651787],"6":[0.7369604705539865,0.7675049566508236]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":67,"chasers":{"0":[0.0899636887933884,0.6960772905881586],"1":[0.0031708727011981225,0.6379269232101962],"2":[0.4953373704097802,0.6823528078413551],"3":[0.6968492560472878,0.623734039512588],"4":[0.6728518307108386,0.2868440233316186]},"runners":{"1":[0.7709540314125258,0.23087575950880562],"2":[0.5933040016690141,0.686802854586541],"3":[0.0,0.6175684283674776],"4":[0.7605876345558148,0.26553853603450356],"6":[0.721626287981,0.7803407835361964]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":68,"chasers":{"0":[0.09993873466832935,0.6787423991898018],"1":[0.0016043469495985246,0.6179883676689947],"2":[0.5152589578862546,0.6841220880388296],"3":[0.6936020682744116,0.6434686733213943],"4":[0.6927519508803762,0.2848477224429843]},"runners":{"1":[0.7846702486066004,0.24542821539510984],"2":[0.6107412678376808,0.6770234865966513],"3":[0.0,0.5980152062525047],"4":[0.7735335226751974,0.28077977889543126],"6":[0.7055981271961578,0.7922987795584481]},"captured_this_turn":[],"active_runners_count":5,"is_finished":false},{"turn":69,"chasers":{"0":[0.11022256316570263,0.6615888901774565],"1":[0.0008022806344189465,0.5980044568999271],"2":[0.5352073457407214,0.6855579926344637],"3":[0.6809279482700744,0.6589401529570226],"4":[0.7127282135830096,0.2858218520213145]},"runners":{"1":[0.7976058912109378,0.2606787149558032],"2":[0.6107412678376808,0.6770234865966513],"4":[0.7855892298962206,0.2967344467561647],"6":[0.6889261771660401,0.8033415006545457]},"captured_this_turn":[{"turn":69,"chaser_id":1,"runner_id":3,"x":0.0,"y":0.5783182922234595}],"active_runners_count":4,"is_finished":false},{"turn":70,"chasers":{"0":[0.12962968898674163,0.666422467255187],"1":[0.0,0.5786515191889481],"2":[0.5550080532080327,0.6883743704134486],"3":[0.6678591439578128,0.6740797154952141],"4":[0.7324359369896012,0.2892285568998276]},"runners":{"1":[0.8097254892950895,0.2765854408513634],"2":[0.6107412678376808,0.6770234865966513],"4":[0.796715522416097,0.31335061713045653],"6":[0.6716626427539574,0.813434368761074]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":71,"chasers":{"0":[0.149061388411681,0.6711562878536899],"1":[0.0029768188049565324,0.5588742961836205],"2":[0.5749606440567128,0.6897506401635958],"3":[0.6479217475104332,0.6756609248109018],"4":[0.7514022428451018,0.2955751498594875]},"runners":{"1":[0.8209958105478159,0.29310477634944565],"2":[0.6107412678376808,0.6770234865966513],"4":[0.8068761910968245,0.3305742147542352],"6":[0.653861581250905,0.8225457800884968]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":72,"chasers":{"0":[0.16847360345516194,0.6759693853081004],"1":[0.012254083400972195,0.5411561596671718],"2":[0.5949323892002678,0.6908133705719715],"3":[0.6279843510630536,0.6772421341265894],"4":[0.7692985095562479,0.30450395928759866]},"runners":{"1":[0.8313859514011077,0.3101914249233063],"2":[0.6045609279501818,0.6580023562707483],"4":[0.8160381693033316,0.34834918756683997],"6":[0.6355787331060128,0.8306472040820765]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":73,"chasers":{"0":[0.1879114284570993,0.6806779901114427],"1":[0.026318684296910595,0.5269369120908065],"2":[0.5889900158106872,0.6717165593591327],"3":[0.6083321733635904,0.6735283878147478],"4":[0.7858797386083332,0.3156871092518208]},"runners":{"1":[0.8408674217687211,0.32779853445627416],"2":[0.5983805880626828,0.6389812259448453],"4":[0.8241716405147368,0.3666176891254953],"6":[0.6168713473865226,0.8377132727595771]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":74,"chasers":{"0":[0.20743633599304107,0.6850113474372265],"1":[0.04194678729984219,0.5144564314698624],"2":[0.5745219886491958,0.6579080044001825],"3":[0.626393342518835,0.6649380345772121],"4":[0.8008429997156729,0.3289574075541791]},"runners":{"1":[0.8494142231668715,0.3458778257116976],"2":[0.613989304325463,0.6264949001821355],"4":[0.8312501353585153,0.38532026685937876],"6":[0.5977980025138321,0.8437218601460057]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":75,"chasers":{"0":[0.22665706184147671,0.6905397918711769],"1":[0.05891021562331561,0.5038619942731832],"2":[0.5931969801053595,0.6507494644574139],"3":[0.6297422974153115,0.645220415524665],"4":[0.8143257863740158,0.3437294914940168]},"runners":{"1":[0.8570029200028775,0.36437972471609853],"2":[0.6280272642849242,0.6122654927945788],"4":[0.837250617751786,0.4043960555506334],"6":[0.5784184228369317,0.8486541515566595]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":76,"chasers":{"0":[0.24586600016587976,0.6961090546993508],"1":[0.07689260098197005,0.4951079199753005],"2":[0.5945843590693792,0.6307976429964496],"3":[0.6339794199086054,0.6256743982071442],"4":[0.8260823102950203,0.35990923640222994]},"runners":{"1":[0.863612703836277,0.38325349869253444],"2":[0.6403010268614621,0.5964890829799452],"4":[0.8421535598693843,0.42378297541266485],"6":[0.5784184228369317,0.8286541515566594]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":77,"chasers":{"0":[0.2652240921376262,0.701135412746029],"1":[0.09514525259710258,0.4869323032391393],"2":[0.6058049431234153,0.6142417228019599],"3":[0.6407536536244185,0.6068565939366258],"4":[0.8362288966187024,0.3771442816872319]},"runners":{"1":[0.8692254504362126,0.40244739517143546],"2":[0.6506414613629768,0.5793830674080953],"4":[0.8459430056947457,0.44341793412110125],"6":[0.5784184228369317,0.8286541515566594]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":78,"chasers":{"0":[0.2843624928588799,0.7069424445035379],"1":[0.1141488313844221,0.48069820400395386],"2":[0.6130276546884665,0.5955914563789815],"3":[0.6481406320377693,0.5882707781105533],"4":[0.8448538620169747,0.3951889477101487]},"runners":{"1":[0.8738257694786304,0.42190878389747005],"2":[0.6589060780816103,0.5611831645259759],"4":[0.8486066229467801,0.4632370321399319],"6":[0.558838552606986,0.8327176356954564]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":79,"chasers":{"0":[0.30361425121447166,0.7123618356333514],"1":[0.13356017857236957,0.4758816076591308],"2":[0.6217094316530547,0.5775740551030719],"3":[0.6549989000704054,0.5694834377029139],"4":[0.8519077978547573,0.4139037009598297]},"runners":{"1":[0.8774010467470228,0.441584301143326],"2":[0.6649809917815312,0.5421401663911496],"4":[0.8501357432137511,0.4831757706746158],"6":[0.5390525862697951,0.8356156967147093]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":80,"chasers":{"0":[0.3222679884757883,0.7195755785027478],"1":[0.15347202154496187,0.4740058386342168],"2":[0.6268141503330575,0.5582364790606091],"3":[0.6606304376808975,0.5502926642911513],"4":[0.8575663716296696,0.4330865199089277]},"runners":{"1":[0.8799414787209987,0.4614199960346944],"2":[0.6687824910211908,0.5225164827931256],"4":[0.8505253901635452,0.5031692615754032],"6":[0.5390525862697951,0.8356156967147093]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":81,"chasers":{"0":[0.3408850924827506,0.7268833441252858],"1":[0.17346140328128362,0.47335421159395075],"2":[0.6332904017439762,0.5393140540663709],"3":[0.6645860477138285,0.530687737633105],"4":[0.8619174121908132,0.4526074944244401]},"runners":{"1":[0.8814400994578382,0.4813614784852288],"2":[0.670258191685008,0.5025825252840082],"4":[0.8497742957385278,0.5231524385077646],"6":[0.5390525862697951,0.8156156967147092]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":82,"chasers":{"0":[0.35970923060536003,0.7336399574737706],"1":[0.19345439873678535,0.47388348724641044],"2":[0.6361221044732552,0.5195155324131516],"3":[0.6665730843057112,0.5107866902842211],"4":[0.8651308378801933,0.4723476538802001]},"runners":{"1":[0.8818927996933223,0.5013540683358372],"2":[0.6693877588289878,0.4826129809460006],"4":[0.8478849042822787,0.5430602687027005],"6":[0.5588109381196372,0.812537431461512]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":83,"chasers":{"0":[0.3786923988982539,0.7399359340909182],"1":[0.2134521024918047,0.4741865458653023],"2":[0.6370986628521017,0.49953938829741434],"3":[0.6664095751557259,0.490787358676443],"4":[0.8674422110415938,0.49221364376514565]},"runners":{"1":[0.8812983381094618,0.5213429452893624],"2":[0.6661831868933393,0.46288302724271624],"4":[0.8448633645847794,0.5628279645978166],"6":[0.5390525862697951,0.8156156967147092]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":84,"chasers":{"0":[0.39787097488996587,0.7456088718598463],"1":[0.23339092810067194,0.47574963042449286],"2":[0.6315054426314852,0.48033741216047243],"3":[0.6639984212977245,0.47093323222693523],"4":[0.868692448743384,0.5121745281566004]},"runners":{"1":[0.8796583447382293,0.5412732992295255],"2":[0.660688634420806,0.4436645401131041],"4":[0.8407195098719398,0.5823911946804033],"6":[0.5390525862697951,0.7956156967147092]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":85,"chasers":{"0":[0.417247987960198,0.7505617866053322],"1":[0.25322186567343913,0.4783446092269131],"2":[0.6275977699238339,0.460722874337473],"3":[0.6593109081866411,0.4514903101000166],"4":[0.8720320028539869,0.5318937415877277]},"runners":{"1":[0.8769773164919621,0.5610904805119525],"2":[0.6529798155582653,0.4252223475599117],"4":[0.8354668258045843,0.60168629284636],"6":[0.5587776439428959,0.7923335991825177]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":86,"chasers":{"0":[0.4364159967746829,0.7562703274073087],"1":[0.27290842616251276,0.48187155352900296],"2":[0.6200560702030545,0.4421993011043844],"3":[0.6523751146647232,0.43273145170667826],"4":[0.8725355121345852,0.5518874025432494]},"runners":{"1":[0.8732626048326888,0.580740149815183],"2":[0.6431629567266182,0.40781058035770046],"4":[0.8291224065910432,0.6206504655936275],"6":[0.5782383752757614,0.7877368611643143]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":87,"chasers":{"0":[0.4562232068880512,0.7590406031200998],"1":[0.29260720528636097,0.4853296022605626],"2":[0.611712689270793,0.42402272291653026],"3":[0.6432672467197034,0.41492564530831255],"4":[0.8708794997704016,0.5718187252050717]},"runners":{"1":[0.8685243956141953,0.6001684271407628],"2":[0.6313733328359084,0.3916691701671349],"4":[0.8217068993561727,0.6392219963758472],"6":[0.5973472642751252,0.7818461544471234]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":88,"chasers":{"0":[0.47612676060406905,0.7610023751439575],"1":[0.3122179523531753,0.4892562547128984],"2":[0.6142667240981977,0.4041864705965883],"3":[0.632104857557923,0.39833043310114363],"4":[0.867516078805385,0.5915338817961842]},"runners":{"1":[0.8627756811520989,0.6193220395538598],"2":[0.6177734032164186,0.37702054331102935],"4":[0.8132444369478504,0.6573404464512009],"6":[0.6160183772023015,0.7746879698673156]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":89,"chasers":{"0":[0.4960972793072612,0.7620879085268855],"1":[0.3317690252414116,0.4934699880835414],"2":[0.608657425893745,0.384989185016238],"3":[0.6190413021554864,0.383186341175661],"4":[0.862731873981504,0.610953237712464]},"runners":{"1":[0.8560322245985196,0.6381484672592914],"2":[0.6025505729523445,0.36406655577144603],"4":[0.803762559399617,0.674946851572794],"6":[0.6341677490219962,0.7662944981798412]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":90,"chasers":{"0":[0.5160953876613066,0.7623629762637466],"1":[0.3512471592924716,0.4980089630657306],"2":[0.5970703918469307,0.368687631654734],"3":[0.6042609707736173,0.369712596178737],"4":[0.8567069510986745,0.6300241659608729]},"runners":{"1":[0.8483125167190307,0.6565960876124214],"2":[0.5963702330648455,0.34504542544554295],"4":[0.7932921243050555,0.6919839138804785],"6":[0.6517137609977504,0.7567034852946105]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":91,"chasers":{"0":[0.5360942984901023,0.7621542523746545],"1":[0.37000979161462044,0.5049345409003849],"2":[0.5989211926207567,0.3487734523722327],"3":[0.6028197260645402,0.3497645934293749],"4":[0.8495568004249521,0.6487023710497744]},"runners":{"1":[0.8396377251904107,0.6746143166700408],"2":[0.5901898931773465,0.3260242951196399],"4":[0.7818672063955827,0.7083961883696271],"6":[0.6685775077359454,0.7459580625310341]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":92,"chasers":{"0":[0.5560737442969428,0.7612477507190996],"1":[0.38871836756317757,0.5120048440040056],"2":[0.5921969924775764,0.3299377115470234],"3":[0.5947666955053533,0.3314575265203148],"4":[0.8413591997485554,0.6669451598483748]},"runners":{"1":[0.8300316365582211,0.6921537478930986],"2":[0.5719954785724176,0.317740806034132],"4":[0.7695249866484657,0.7241302633300188],"6":[0.6846831520277559,0.734106552654076]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":93,"chasers":{"0":[0.5760085315811425,0.7596339800000348],"1":[0.407819321509999,0.5179338876302076],"2":[0.5723238240348669,0.327688894958749],"3":[0.5749681213609094,0.3286261908201627],"4":[0.8321706451247265,0.6847094629285665]},"runners":{"1":[0.819520591013366,0.7091662876209535],"2":[0.5530517962051256,0.3113541157635048],"4":[0.7563056312859457,0.7391349341676202],"6":[0.6999582658933037,0.721202252564086]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":94,"chasers":{"0":[0.5959500788858563,0.7581060104015594],"1":[0.4262898182736786,0.5256046600360936],"2":[0.5546917854914478,0.3182490211882274],"3":[0.5572516524747184,0.3193457420053355],"4":[0.8220361741719213,0.7019516350222079]},"runners":{"1":[0.8081334101664779,0.7256052869456727],"2":[0.5335559958240338,0.30693069155296393],"4":[0.7422521610592538,0.7533613700435814],"6":[0.6999582658933037,0.701202252564086]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":95,"chasers":{"0":[0.6156221529894442,0.7544991418895471],"1":[0.4438644450225368,0.5351509941303059],"2":[0.5357279075470265,0.3118951772092575],"3":[0.5383193082335732,0.31289854559644764],"4":[0.8109951539333049,0.7186278417878504]},"runners":{"1":[0.7959013180181722,0.7414256696247743],"2":[0.5137109731528277,0.3045165686428597],"4":[0.7274103112429154,0.7667632727881399],"6":[0.6999582658933037,0.681202252564086]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":96,"chasers":{"0":[0.6355765697081314,0.7531496036659396],"1":[0.46123297336420643,0.5450673555216943],"2":[0.5160604448534527,0.3082632478050865],"3":[0.518694348165412,0.30904355631979824],"4":[0.7990846477193216,0.7346945726851632]},"runners":{"1":[0.7828578553418776,0.7565840556816725],"2":[0.493723258324034,0.3041368711730241],"4":[0.7118283827949763,0.779297027572268],"6":[0.6999582658933037,0.681202252564086]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":97,"chasers":{"0":[0.6554682813048537,0.7552280188681604],"1":[0.4765424597284921,0.5579366844576471],"2":[0.49609442257897135,0.30709793474203706],"3":[0.4987464445490521,0.3076009401849883],"4":[0.7863413437496183,0.7501091178920691]},"runners":{"1":[0.7690387877140007,0.7710388803549096],"2":[0.47380086648890246,0.30579555071207287],"4":[0.7118283827949763,0.779297027572268],"6":[0.7128270062493852,0.6658982514804785]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":98,"chasers":{"0":[0.6747132479433967,0.7606714790803202],"1":[0.4933958692688189,0.5687052770707057],"2":[0.47612650330926565,0.30823027746335196],"3":[0.478764110887757,0.30844138140760435],"4":[0.7728026345509502,0.7648299654639279]},"runners":{"1":[0.7544820074436149,0.7847505080700121],"2":[0.4541511329724731,0.30947534513283714],"4":[0.7118283827949763,0.779297027572268],"6":[0.724527184591701,0.6496833585028081]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":99,"chasers":{"0":[0.6941006612655108,0.7655835259731655],"1":[0.5107854823957441,0.5785846168915577],"2":[0.45640258390870797,0.311541924105176],"3":[0.45899407321030306,0.3114655524067462],"4":[0.7539436313865648,0.7714886439849035]},"runners":{"1":[0.7392274296705815,0.7976813411214567],"2":[0.4349785555036981,0.3151379582619144],"4":[0.7274103112429156,0.7667632727881399],"6":[0.7349945591484661,0.6326466041931491]},"captured_this_turn":[],"active_runners_count":4,"is_finished":false},{"turn":100,"chasers":{"0":[0.7120729960080321,0.7568088360126732],"1":[0.5287321319178617,0.5874117212259516],"2":[0.43714405543021334,0.31693720730840197],"3":[0.43966076237022145,0.3165864011606914],"4":[0.7404264550246289,0.7567480217727878]},"runners":{"1":[0.7233168829170066,0.8097959227667371],"2":[0.41648266597685224,0.3227244584336989],"6":[0.7441716570617646,0.6148815316796739]},"captured_this_turn":[{"turn":100,"chaser_id":0,"runner_id":4,"x":0.7274103112429156,"y":0.7467632727881399}],"active_runners_count":3,"is_finished":false},{"turn":101,"chasers":{"0":[0.6956188590844508,0.7681781534108304],"1":[0.5483898920451831,0.5910958041208787],"2":[0.4185585789424611,0.32432503944802243],"3":[0.4209749678052801,0.32371669438585465],"4":[0.7579142044127396,0.7664525888078817]},"runners":{"1":[0.7067939943921452,0.8210610344498435],"2":[0.39885595389313033,0.33215589180107985],"6":[0.7520080899518176,0.5964856830425765]},"captured_this_turn":[],"active_runners_count":3,"is_finished":false},{"turn":102,"chasers":{"0":[0.6864682635591044,0.785962039418436],"1":[0.5683556547734849,0.5922655556659319],"2":[0.4008435658157261,0.3336082667919803],"3":[0.40313687521075553,0.3327611652155477],"4":[0.7674396312631336,0.7840385560351283]},"runners":{"1":[0.6897040703652498,0.831445786887567],"2":[0.38228186309348844,0.3433341040199904],"6":[0.7584608305827485,0.5775600637430864]},"captured_this_turn":[],"active_runners_count":3,"is_finished":false},{"turn":103,"chasers":{"0":[0.6769150535677713,0.8035329295171616],"1":[0.5882882866765214,0.5906253771945302],"2":[0.3841863690150963,0.34467794586343886],"3":[0.3863363220520491,0.34361203677323743],"4":[0.7616597338261993,0.8031851689371149]},"runners":{"1":[0.6720939719343849,0.8409217047688652],"2":[0.3669328826310295,0.35614276175641346],"6":[0.7634944491107664,0.5582085880362134]},"captured_this_turn":[],"active_runners_count":3,"is_finished":false},{"turn":104,"chasers":{"0":[0.6645315343162903,0.819237974915001],"1":[0.6076479967257471,0.5856052550037949],"2":[0.36876309735036117,0.35741068677636795],"3":[0.3707517630382629,0.3561468491111153],"4":[0.7496658363515322,0.8191897440132352]},"runners":{"1":[0.6540119865318521,0.8494628048350421],"2":[0.35296875165151254,0.3704485633848672],"6":[0.7670813076176045,0.5385375084122777]},"captured_this_turn":[],"active_runners_count":3,"is_finished":false},{"turn":105,"chasers":{"0":[0.652352496250194,0.8351021178727714],"1":[0.625845599292231,0.577307830051902],"2":[0.35473694581683973,0.3716678629749949],"3":[0.35654871458284826,0.3702278084027667],"4":[0.7354384763370572,0.8332461385373839]},"runners":{"1":[0.6355076955185639,0.857045667126644],"2":[0.34053479696406264,0.3861026262784491],"6":[0.7692017118611002,0.51865483219997]},"captured_this_turn":[],"active_runners_count":3,"is_finished":false},{"turn":106,"chasers":{"0":[0.6367286969250178,0.84758798566987],"1":[0.6426350819463733,0.5664398370354221],"2":[0.3422564484789582,0.3872959526278965],"3":[0.3438780664786172,0.38570213154204314],"4":[0.7187413230521638,0.8442554560539592]},"runners":{"1":[0.6166318382304248,0.8636494992017094],"2":[0.3297604206032342,0.40294203625270286],"6":[0.7698440194097009,0.49866972853418157]},"captured_this_turn":[],"active_runners_count":3,"is_finished":false},{"turn":107,"chasers":{"0":[0.6192150706828191,0.8572457750571248],"1":[0.6579456283030537,0.5535717691827902],"2":[0.33145383292312686,0.40412757456854476],"3":[0.3328744525524647,0.40240304410885164],"4":[0.7000732718862029,0.8514320754297565]},"runners":{"1":[0.5974361728495095,0.8692561931492857],"6":[0.7690047035671681,0.478691928944743]},"captured_this_turn":[{"turn":107,"chaser_id":2,"runner_id":2,"x":0.3207577531225955,"y":0.42079154303801286}],"active_runners_count":2,"is_finished":false},{"turn":108,"chasers":{"0":[0.6006622648198168,0.8647152726714056],"1":[0.6756121871939751,0.544196658679249],"2":[0.31878620402869173,0.41960436939799417],"3":[0.3456394806603213,0.3870064841876994],"4":[0.6997535807036342,0.8714295202052219]},"runners":{"1":[0.5779733344815333,0.873850375241878],"6":[0.7666883727364877,0.4588311248572409]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":109,"chasers":{"0":[0.5815050220007411,0.870459839458464],"1":[0.6915039195864741,0.5320536425150006],"2":[0.30691810756673543,0.43570245271153496],"3":[0.35918457241257545,0.3722915091818417],"4":[0.6914487059143237,0.8896237240826625]},"runners":{"1":[0.5582966908287715,0.8774194480906843],"6":[0.762907745116669,0.4391963653140338]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":110,"chasers":{"0":[0.5619743931782029,0.8747673373164133],"1":[0.705252799271341,0.5175288944135342],"2":[0.2959778445532705,0.45244493296973476],"3":[0.3735736362805973,0.35840069059538004],"4":[0.6787247435854412,0.9050542387420373]},"runners":{"1":[0.5384601958541753,0.8799536251880229],"6":[0.7576835788713616,0.419895458222379]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":111,"chasers":{"0":[0.5422064726462608,0.8778053165531463],"1":[0.7165853816324208,0.501049435167875],"2":[0.2860503104432382,0.4698070776095581],"3":[0.38879387823565636,0.3454259368470633],"4":[0.6634581143861485,0.9179743793330412]},"runners":{"1":[0.5185182418379439,0.8814459577422384],"6":[0.7510445581527105,0.40103437841721884]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":112,"chasers":{"0":[0.5222934404012525,0.8796684179484708],"1":[0.7253183723068626,0.48305680128953155],"2":[0.2771918537157653,0.48773827233850714],"3":[0.40478929656017787,0.33341983037479],"4":[0.6466309487197854,0.9287839350887959]},"runners":{"1":[0.49852551023221714,0.8818923537315022],"6":[0.743027135606257,0.38271668578875395]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":113,"chasers":{"0":[0.5023071843396358,0.8804097469169394],"1":[0.7313605120959392,0.46399132078760724],"2":[0.2694326451379897,0.5061717929530445],"3":[0.42148008419934013,0.3224008645438062],"4":[0.6287928038439934,0.9378283028052398]},"runners":{"1":[0.478536821722849,0.8812915891242624],"6":[0.7336753322216358,0.36504295666967196]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":114,"chasers":{"0":[0.48231024477966655,0.8800598780344473],"1":[0.7347101253993696,0.44427381357402973],"2":[0.2627769204582935,0.5250318387904247],"3":[0.4387757597317283,0.3123579761207304],"4":[0.610273639384317,0.9453808221011739]},"runners":{"1":[0.45860698590939886,0.879645311235576],"6":[0.7230404956280226,0.34811023160409416]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":115,"chasers":{"0":[0.4623608575355241,0.8786379256501368],"1":[0.7354430659740808,0.42428724813336577],"2":[0.2572030538326908,0.5442394417340508],"3":[0.45658369708308433,0.3032542753737717],"4":[0.591283565803118,0.9516559400586827]},"runners":{"1":[0.4387906510155211,0.8769580342101204],"6":[0.711181018161451,0.33201148253035623]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":116,"chasers":{"0":[0.4425152212110725,0.8761578613611296],"1":[0.7336939057222198,0.40436388399943224],"2":[0.2526649241940446,0.5637177727555434],"3":[0.47481395983420027,0.2950288562339787],"4":[0.5719631823170135,0.9568253483371861]},"runners":{"1":[0.41914215404185284,0.8732371266442697],"6":[0.6981620162519959,0.3168351023031444]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":117,"chasers":{"0":[0.42282845401448044,0.8726320710458689],"1":[0.7296358485750181,0.38477990656403765],"2":[0.2490957855739309,0.5833967272376903],"3":[0.4933809640549679,0.2875947218347365],"4":[0.5524107758688773,0.9610328894346543]},"runners":{"1":[0.3997153717722843,0.868492791381176],"6":[0.6840549728912038,0.30266441935785093]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":118,"chasers":{"0":[0.40335493564194486,0.8680733341380711],"1":[0.7234635742907162,0.3657561574551121],"2":[0.2464147496127636,0.6032162137642109],"3":[0.5122019328335267,0.2808292850981677],"4":[0.5326976977962179,0.9644084712957905]},"runners":{"1":[0.3805635730421581,0.8627380375342599],"6":[0.6689373451428583,0.2895772401819645]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":119,"chasers":{"0":[0.3841483657161456,0.862495908953868],"1":[0.7153807453078979,0.34746222743353083],"2":[0.24453346776745702,0.6231275366388599],"3":[0.5311902727319747,0.274548923014577],"4":[0.5128772587135563,0.9670824560695875]},"runners":{"1":[0.36173927267348216,0.8559886448158205],"6":[0.6528921388521118,0.27764542210563226]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":120,"chasers":{"0":[0.3652616959507112,0.8559161137312621],"1":[0.7055912583557243,0.3300218735032568],"2":[0.24335804645916298,0.6430929663799901],"3":[0.5502344646924271,0.2684400153729899],"4":[0.49298999809359034,0.9692030373657305]},"runners":{"1":[0.34329408747767,0.848263120268578],"6":[0.6360074528881108,0.2669344787570581]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":121,"chasers":{"0":[0.34674700951730797,0.8483526233813803],"1":[0.6942873889610408,0.3135227057452171],"2":[0.2427814139783803,0.6630846520263309],"3":[0.5691085142352574,0.2618241062249752],"4":[0.473067395688137,0.9709608523145303]},"runners":{"1":[0.325278594720654,0.8395826475187929],"6":[0.6360074528881108,0.2669344787570581]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":122,"chasers":{"0":[0.32865538116410936,0.8398266053465799],"1":[0.677350374367818,0.3028860927190252],"2":[0.24364422778237696,0.6830660321673431],"3":[0.5885601626892281,0.2664752751558079],"4":[0.45308231422911127,0.9717331987886632]},"runners":{"1":[0.30774219343846476,0.8299710286901101],"6":[0.6360074528881108,0.2669344787570581]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":123,"chasers":{"0":[0.31103673287823314,0.8303617634261573],"1":[0.6671407838769777,0.2856882945457315],"2":[0.2440528828084131,0.7030618567582344],"3":[0.6079545218905952,0.26159072490339513],"4":[0.4335023431233203,0.9758105424700803]},"runners":{"1":[0.2907329689835523,0.819454619137403],"6":[0.6360074528881108,0.2669344787570581]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":124,"chasers":{"0":[0.2939396912971896,0.8199843278481318],"1":[0.6569311933861375,0.2684904963724378],"2":[0.24425208828158712,0.7230608646631145],"3":[0.6278319904067415,0.2638012102323694],"4":[0.41458954536472736,0.9823148549581577]},"runners":{"1":[0.274297561173269,0.8080622551795786],"6":[0.6421877927756098,0.24791334843115506]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":125,"chasers":{"0":[0.2774114492954256,0.8087230128125276],"1":[0.6431075193105975,0.25403691428863434],"2":[0.2430270068793572,0.7430233087909739],"3":[0.6265148113662861,0.2438446313828926],"4":[0.39759327541223277,0.9928565250204358]},"runners":{"1":[0.25848103640205344,0.7958251750295027],"6":[0.6483681326631088,0.228892218105252]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":126,"chasers":{"0":[0.26149763261072184,0.7966089532730649],"1":[0.6481228822544506,0.234675970754255],"2":[0.24317694443533158,0.7630227467513094],"3":[0.6392439530571844,0.22841838907269169],"4":[0.3895445367916397,1.0]},"runners":{"1":[0.2423006965145545,0.7840694699836532],"6":[0.6545484725506078,0.20987108777934896]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":127,"chasers":{"0":[0.24485347584485428,0.7855196771220609],"1":[0.6536514415169055,0.21545527793423616],"2":[0.2257432161639679,0.7728240282267215],"3":[0.6491727177484043,0.21105694812712544],"4":[0.38727230838389987,1.0]},"runners":{"1":[0.22612035662705554,0.7958251750295027],"6":[0.6607288124381068,0.1908499574534459]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":128,"chasers":{"0":[0.23698344654737313,0.8039061569063152],"1":[0.6594666826829991,0.19631937005976705],"2":[0.22882685166253394,0.7925848782112739],"3":[0.6574123650569752,0.19283311175191725],"4":[0.3673175089012739,0.9986561333369005]},"runners":{"1":[0.2199400167395566,0.8148463053554057],"6":[0.6669091523256058,0.17182882712754285]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":129,"chasers":{"0":[0.23016628066532657,0.822708450631727],"1":[0.665442336821534,0.17723294667515643],"2":[0.2275184553677835,0.8125420348007253],"3":[0.6647064072554366,0.17421062672958298],"4":[0.3473175191938424,0.9986358428801676]},"runners":{"1":[0.20375967685205765,0.8266020104012551],"6":[0.6730894922131048,0.1528076968016398]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":130,"chasers":{"0":[0.21023630493888684,0.8243805952258106],"1":[0.6715078626726824,0.15817489336037502],"2":[0.2084772065409666,0.8186601099159265],"3":[0.6714852315562647,0.15539447565933212],"4":[0.33909446246651903,1.0]},"runners":{"1":[0.18375967685205766,0.8266020104012551],"6":[0.6792698321006038,0.13378656647573675]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":131,"chasers":{"0":[0.1907179042271977,0.8200180233171847],"1":[0.6776237798715457,0.1391329513161231],"2":[0.188563602669304,0.8168031282675239],"3":[0.677986289065231,0.13648055879197982],"4":[0.3378965629508957,1.0]},"runners":{"1":[0.16375967685205767,0.8266020104012551],"6":[0.6854501719881028,0.11476543614983369]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":132,"chasers":{"0":[0.17091163931760697,0.8227950487637938],"1":[0.6837679653200912,0.12010011166530164],"2":[0.16902542239209273,0.8210762432268003],"3":[0.6843382697643341,0.11751605665777598],"4":[0.3332719618329509,1.0]},"runners":{"1":[0.14757933696455872,0.8383577154471046],"6":[0.6916305118756018,0.09574430582393063]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":133,"chasers":{"0":[0.15792896487846209,0.8380085350311546],"1":[0.6899280129935417,0.10107239996208266],"2":[0.15691363080359308,0.8369917860864312],"3":[0.6906104079065373,0.09852499867974011],"4":[0.31935133828460033,1.0]},"runners":{"1":[0.13139899707705976,0.850113420492954],"6":[0.6978108517631008,0.07672317549802758]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":134,"chasers":{"0":[0.1404688882009723,0.8477628019137131],"1":[0.6960969629066494,0.08204757257864581],"2":[0.13973844661301738,0.8472393735107862],"3":[0.6968398276028399,0.0795198854139025],"4":[0.31265908973329204,1.0]},"runners":{"1":[0.11521865718956081,0.8618691255388035],"6":[0.7039911916505998,0.05770204517212453]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":135,"chasers":{"0":[0.12350302091494943,0.8583533329312334],"1":[0.7022709094151598,0.0630243661057598],"2":[0.12295646787721204,0.8581189502355939],"3":[0.7030464033545696,0.06050729964978191],"4":[0.30743701800368406,1.0]},"runners":{"1":[0.09903831730206186,0.8736248305846529],"6":[0.7101715315380988,0.03868091484622148]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":136,"chasers":{"0":[0.10684888464942954,0.869427615989269],"1":[0.7084476605274923,0.04400207009039143],"2":[0.10641690448773033,0.8693636308840301],"3":[0.709240766464509,0.041490731461430425],"4":[0.3041663633004681,1.0]},"runners":{"1":[0.08285797741456291,0.8853805356305023],"6":[0.7163518714255978,0.019659784520318423]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":137,"chasers":{"0":[0.09038545572725776,0.8807834738663559],"1":[0.7146259859180768,0.02498028533269693],"2":[0.09002357350289303,0.8808204497802846],"3":[0.715428601479173,0.022472038082775363],"4":[0.30317090926811696,1.0]},"runners":{"1":[0.06667763752706396,0.8971362406763518],"6":[0.7225322113130968,0.0006386541944153681]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":138,"chasers":{"0":[0.07403685911703412,0.892304037605869],"1":[0.7208051949958878,0.005958787621614916],"2":[0.07371744069952896,0.8924010384094975],"3":[0.7216129472552448,0.003452209815359736],"4":[0.3046089790332802,1.0]},"runners":{"1":[0.05049729763956501,0.9088919457222012],"6":[0.7425322113130968,0.0006386541944153681]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":139,"chasers":{"0":[0.057756812852423955,0.9039212702204873],"1":[0.7387582871124907,0.014772781237040908],"2":[0.05746297346667735,0.904054033517029],"3":[0.7387773715336279,0.013717809612334816],"4":[0.30976932296998577,1.0]},"runners":{"1":[0.03431695775206606,0.9206476507680507],"6":[0.7625322113130968,0.0006386541944153681]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":140,"chasers":{"0":[0.04151749040984921,0.9155953614744603],"1":[0.7577907429385988,0.008627406941910982],"2":[0.04123900823461603,0.9157494579278345],"3":[0.757939588714576,0.007989857734902787],"4":[0.31679575494072193,1.0]},"runners":{"1":[0.01813661786456711,0.9324033558139001],"6":[0.7800661472946717,0.010257344311087768]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":141,"chasers":{"0":[0.02530229372326232,0.9273029400633617],"1":[0.7752398619205719,0.018401262207513428],"2":[0.025033013319017142,0.9274697705855917],"3":[0.7752247029868506,0.018050912579918088],"4":[0.32659549182689623,1.0]},"runners":{"1":[0.001956277977068162,0.9441590608597495],"6":[0.797248151024375,0.020491447026959042]},"captured_this_turn":[],"active_runners_count":2,"is_finished":false},{"turn":142,"chasers":{"0":[0.00910136670995718,0.9390302570587175],"1":[0.7942152589939263,0.024720621819731427],"2":[0.00883759294806434,0.9392046910799166],"3":[0.7941490497508811,0.024521546208453385],"4":[0.33802553147610503,1.0]},"runners":{"6":[0.814056631526922,0.03132810212722115]},"captured_this_turn":[{"turn":142,"chaser_id":0,"runner_id":1,"x":0.0,"y":0.955914765905599}],"active_runners_count":1,"is_finished":false},{"turn":143,"chasers":{"0":[0.02261392515946373,0.9242854015440415],"1":[0.8121224070207647,0.03362758816888199],"2":[0.02235108033942417,0.9244606869248859],"3":[0.8120234762798509,0.03349399717017269],"4":[0.34717466622962917,0.9822153624365899]},"runners":{"6":[0.8304704671978241,0.04275369222730602]},"captured_this_turn":[],"active_runners_count":1,"is_finished":false},{"turn":144,"chasers":{"0":[0.036369608419522456,0.9097670966137495],"1":[0.8291577868122155,0.0441059389628299],"2":[0.03610761474875897,0.9099431884818073],"3":[0.8290427980268936,0.04399840992247074],"4":[0.356655090505184,0.9646050939674419]},"runners":{"6":[0.8464690323448822,0.05475385988454623]},"captured_this_turn":[],"active_runners_count":1,"is_finished":false},{"turn":145,"chasers":{"0":[0.05036869530229224,0.8954833447799818],"1":[0.8454966325247524,0.05564032758043407],"2":[0.05010747464631535,0.8956601942982059],"3":[0.8453754945231033,0.055541504185392596],"4":[0.3664699298894398,0.9471789949243037]},"runners":{"6":[0.8620322231065147,0.06731352563979526]},"captured_this_turn":[],"active_runners_count":1,"is_finished":false},{"turn":146,"chasers":{"0":[0.064611306776276,0.8814424039852506],"1":[0.8612438594480692,0.06797016311159845],"2":[0.06435078070809226,0.8816199581025235],"3":[0.8611217651513471,0.06787256096500845],"4":[0.37662231856455364,0.9299473669051808]},"runners":{"6":[0.8771404827143511,0.0804169069663368]},"captured_this_turn":[],"active_runners_count":1,"is_finished":false},{"turn":147,"chasers":{"0":[0.07909740035640422,0.8676528030922672],"1":[0.8764516035438096,0.08095956338714907],"2":[0.07883749021534403,0.867831004275184],"3":[0.876331146504134,0.08086004412632561],"4":[0.3871154017341085,0.9129210576868915]},"runners":{"6":[0.8917748260683461,0.09404753810227168]},"captured_this_turn":[],"active_runners_count":1,"is_finished":false},{"turn":148,"chasers":{"0":[0.0938267635915177,0.8541233589540889],"1":[0.8911401961624277,0.09453326026325024],"2":[0.09356739055288418,0.8543021448980549],"3":[0.8910226581155495,0.09443058157226505],"4":[0.39795233749861564,0.8961115120881566]},"runners":{"6":[0.9059168635935335,0.10818829074146064]},"captured_this_turn":[],"active_runners_count":1,"is_finished":false},{"turn":149,"chasers":{"0":[0.1087990065172907,0.8408631952382202],"1":[0.9053123410487993,0.10864532280986934],"2":[0.10854009167446933,0.8410424985557242],"3":[0.9051983706990498,0.10853906032619129],"4":[0.40913629795996914,0.8795308297017504]},"runners":{"6":[0.9195488243484395,0.1228213955570231]},"captured_this_turn":[],"active_runners_count":1,"is_finished":false},{"turn":150,"chasers":{"0":[0.12401355291984249,0.8278817631999357],"1":[0.9189614412308467,0.12326387486609003],"2":[0.12375501738079324,0.8280615110836155],"3":[0.9188513902992689,0.12315395190280028],"4":[0.42067046926656837,0.8631918305809345]},"runners":{"6":[0.9326535783561205,0.13792846453034496]},"captured_this_turn":[],"active_runners_count":1,"is_finished":false},{"turn":151,"chasers":{"0":[0.13946963022813472,0.8151888646247444],"1":[0.9320762328551498,0.13836361793182156],"2":[0.13921139522852427,0.815368978482587],"3":[0.9319703163339592,0.13825010305785715],"4":[0.43255805022238286,0.8471081301665723]},"runners":{"6":[0.9452146581297607,0.15349051405753728]},"captured_this_turn":[],"active_runners_count":1,"is_finished":false},{"turn":152,"chasers":{"0":[0.15516625782081886,0.8027946771880228],"1":[0.9446433027504675,0.1539221768061583],"2":[0.15490824485645088,0.8029750722477368],"3":[0.9445416730741799,0.1538051983552222],"4":[0.4448022489672574,0.8312942249848655]},"runners":{"6":[0.9572162793657824,0.16948798880430938]},"captured_this_turn":[],"active_runners_count":1,"is_finished":false},{"turn":153,"chasers":{"0":[0.17110223349433776,0.7907097825118986],"1":[0.9566484416979053,0.16991832130577791],"2":[0.17084436447601764,0.790890367391148],"3":[0.9565512220318789,0.1697980321826785],"4":[0.4574062770830685,0.8157655909414011]},"runners":{},"captured_this_turn":[{"turn":153,"chaser_id":1,"runner_id":6,"x":0.9686433607784661,"y":0.18590078627928097}],"active_runners_count":0,"is_finished":true}],"league":{"number":10,"chaser_id":"ichinose","runner_id":"ayu","seed":1,"chaser":"ichinose","runner":"ayu"}}</script>
+<script>/**
+ * Tag Battle - Web Replay Visualizer Logic
+ */
+
+class TagBattleVisualizer {
+  constructor() {
+    this.canvas = document.getElementById('game-canvas');
+    this.ctx = this.canvas.getContext('2d');
+
+    // Match data
+    this.matchData = null;
+    this.frames = [];
+    this.currentFrameIdx = 0;
+
+    // Playback state
+    this.isPlaying = false;
+    this.playbackSpeed = 0.25;
+    this.isLooping = true;
+    this.lastTimestamp = 0;
+    this.frameAccumulator = 0;
+
+    // View options
+    this.showTrails = true;
+    this.showLabels = true;
+    this.showCaptureRing = false;
+
+    // Capture particle animations
+    this.activeParticles = [];
+
+    this.initElements();
+    this.initEventListeners();
+    this.resizeCanvas();
+    this.checkUrlParams();
+
+    // Start render loop
+    requestAnimationFrame((ts) => this.renderLoop(ts));
+  }
+
+  initElements() {
+    this.btnPlay = document.getElementById('btn-play');
+    this.btnPrev = document.getElementById('btn-prev');
+    this.btnNext = document.getElementById('btn-next');
+    this.btnStart = document.getElementById('btn-start');
+    this.btnEnd = document.getElementById('btn-end');
+    this.btnScreenshot = document.getElementById('btn-screenshot');
+
+    this.slider = document.getElementById('timeline-slider');
+    this.speedSelect = document.getElementById('speed-select');
+    this.fileInput = document.getElementById('json-file-input');
+    this.dropOverlay = document.getElementById('drop-overlay');
+
+    this.toggleTrails = document.getElementById('toggle-trails');
+    this.toggleLabels = document.getElementById('toggle-labels');
+    this.toggleRadius = document.getElementById('toggle-radius');
+    this.toggleLoop = document.getElementById('toggle-loop');
+
+    this.currentTurnLabel = document.getElementById('current-turn-label');
+    this.maxTurnLabel = document.getElementById('max-turn-label');
+    this.turnPercentLabel = document.getElementById('turn-percent-label');
+
+    this.runnersAliveCount = document.getElementById('runners-alive-count');
+    this.runnersProgressBar = document.getElementById('runners-progress-bar');
+    this.metricScore = document.getElementById('metric-score');
+    this.metricSpeed = document.getElementById('metric-speed');
+    this.metricCapDist = document.getElementById('metric-cap-dist');
+    this.metricOutcome = document.getElementById('metric-outcome');
+    this.leaderboardList = document.getElementById('chaser-leaderboard');
+    this.eventsList = document.getElementById('capture-events-list');
+  }
+
+  initEventListeners() {
+    window.addEventListener('resize', () => this.resizeCanvas());
+
+    // Controls
+    this.btnPlay.addEventListener('click', () => this.togglePlay());
+    this.btnPrev.addEventListener('click', () => this.stepFrame(-1));
+    this.btnNext.addEventListener('click', () => this.stepFrame(1));
+    this.btnStart.addEventListener('click', () => this.seekTo(0));
+    this.btnEnd.addEventListener('click', () => this.seekTo(this.frames.length - 1));
+
+    this.slider.addEventListener('input', (e) => {
+      this.seekTo(parseInt(e.target.value, 10));
+    });
+
+    this.speedSelect.addEventListener('change', (e) => {
+      this.playbackSpeed = parseFloat(e.target.value);
+    });
+
+    this.toggleTrails.addEventListener('change', (e) => {
+      this.showTrails = e.target.checked;
+    });
+    this.toggleLabels.addEventListener('change', (e) => {
+      this.showLabels = e.target.checked;
+    });
+    this.toggleRadius.addEventListener('change', (e) => {
+      this.showCaptureRing = e.target.checked;
+    });
+    this.toggleLoop.addEventListener('change', (e) => {
+      this.isLooping = e.target.checked;
+    });
+
+    this.btnScreenshot.addEventListener('click', () => this.takeSnapshot());
+
+    // File input
+    this.fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) this.loadFile(file);
+    });
+
+    // Drag and Drop
+    window.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      this.dropOverlay.classList.add('active');
+    });
+    window.addEventListener('dragleave', (e) => {
+      if (e.relatedTarget === null) {
+        this.dropOverlay.classList.remove('active');
+      }
+    });
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      this.dropOverlay.classList.remove('active');
+      const file = e.dataTransfer.files[0];
+      if (file && file.name.endsWith('.json')) {
+        this.loadFile(file);
+      }
+    });
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        this.togglePlay();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        this.stepFrame(-1);
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        this.stepFrame(1);
+      } else if (e.code === 'Home') {
+        e.preventDefault();
+        this.seekTo(0);
+      } else if (e.code === 'End') {
+        e.preventDefault();
+        this.seekTo(this.frames.length - 1);
+      }
+    });
+  }
+
+  resizeCanvas() {
+    const rect = this.canvas.parentElement.getBoundingClientRect();
+    const size = Math.floor(Math.min(rect.width, rect.height > 0 ? rect.height : rect.width));
+    const dpr = window.devicePixelRatio || 1;
+
+    this.canvas.width = Math.round(size * dpr);
+    this.canvas.height = Math.round(size * dpr);
+    this.canvas.style.width = `${size}px`;
+    this.canvas.style.height = `${size}px`;
+
+    this.canvasSize = size;
+    this.dpr = dpr;
+
+    // Reset transform matrix and apply exact DPR scaling
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  async checkUrlParams() {
+    const embedded = document.getElementById('embedded-match-data');
+    if (embedded) {
+      try {
+        this.loadMatchData(JSON.parse(embedded.textContent));
+        this.play();
+        return;
+      } catch (err) {
+        console.warn('Could not load embedded match data:', err);
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const logUrl = params.get('log');
+    if (logUrl) {
+      try {
+        const response = await fetch(logUrl);
+        if (response.ok) {
+          const data = await response.json();
+          this.loadMatchData(data);
+          this.play();
+        }
+      } catch (err) {
+        console.warn('Could not auto-load log from URL:', err);
+      }
+    }
+  }
+
+  loadFile(file) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = JSON.parse(e.target.result);
+        this.loadMatchData(data);
+        this.play();
+      } catch (err) {
+        alert('Invalid JSON match file: ' + err.message);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  loadMatchData(data) {
+    this.matchData = data;
+    this.frames = data.frames || [];
+    this.currentFrameIdx = 0;
+    this.slider.max = Math.max(0, this.frames.length - 1);
+    this.slider.value = 0;
+
+    this.activeParticles = [];
+
+    this.updateSidebarStats();
+    this.buildLeaderboard();
+    this.buildTimelineEvents();
+    this.updateUI();
+  }
+
+  updateSidebarStats() {
+    if (!this.matchData) return;
+    const config = this.matchData.config || {};
+    const maxTurns = config.max_turns || 10000;
+    const score = this.matchData.score || 0;
+    const surviving = this.matchData.surviving_runners || 0;
+
+    this.maxTurnLabel.textContent = maxTurns;
+    this.metricScore.textContent = `${score} turns`;
+    this.metricSpeed.textContent = (config.max_speed || 0.02).toFixed(3);
+    this.metricCapDist.textContent = (config.capture_distance || 0.02).toFixed(3);
+
+    if (surviving === 0) {
+      this.metricOutcome.textContent = 'Chaser Win';
+      this.metricOutcome.className = 'metric-value outcome-badge chaser-win';
+    } else {
+      this.metricOutcome.textContent = 'Runner Survived';
+      this.metricOutcome.className = 'metric-value outcome-badge runner-win';
+    }
+  }
+
+  buildLeaderboard() {
+    this.leaderboardList.innerHTML = '';
+    const captureEvents = this.matchData.capture_events || [];
+    const killsByChaser = {};
+
+    const numChasers = this.matchData.config?.num_chasers || 5;
+    for (let i = 0; i < numChasers; i++) killsByChaser[i] = 0;
+
+    captureEvents.forEach((ev) => {
+      killsByChaser[ev.chaser_id] = (killsByChaser[ev.chaser_id] || 0) + 1;
+    });
+
+    const sortedChasers = Object.entries(killsByChaser).sort((a, b) => b[1] - a[1]);
+
+    sortedChasers.forEach(([cid, kills]) => {
+      const item = document.createElement('div');
+      item.className = 'leaderboard-item';
+      item.innerHTML = `
+        <div class="leaderboard-name">
+          <div class="chaser-dot"></div>
+          <span>Chaser #${cid}</span>
+        </div>
+        <div class="leaderboard-kills">${kills} ${kills === 1 ? 'kill' : 'kills'}</div>
+      `;
+      this.leaderboardList.appendChild(item);
+    });
+  }
+
+  buildTimelineEvents() {
+    this.eventsList.innerHTML = '';
+    const captureEvents = this.matchData.capture_events || [];
+
+    if (captureEvents.length === 0) {
+      this.eventsList.innerHTML = '<p class="empty-state">No capture events in this match.</p>';
+      return;
+    }
+
+    captureEvents.forEach((ev) => {
+      const item = document.createElement('div');
+      item.className = 'event-item';
+      item.style.cursor = 'pointer';
+      item.title = `Click to jump to turn ${ev.turn}`;
+      item.innerHTML = `
+        <span class="event-turn">Turn ${ev.turn}</span>
+        <span class="event-text"><strong>Chaser #${ev.chaser_id}</strong> captured <span>Runner #${ev.runner_id}</span></span>
+      `;
+      item.addEventListener('click', () => {
+        const frameIdx = this.frames.findIndex((f) => f.turn === ev.turn);
+        if (frameIdx !== -1) {
+          this.pause();
+          this.seekTo(frameIdx);
+        }
+      });
+      this.eventsList.appendChild(item);
+    });
+  }
+
+  togglePlay() {
+    if (this.isPlaying) {
+      this.pause();
+    } else {
+      this.play();
+    }
+  }
+
+  play() {
+    if (this.frames.length === 0) return;
+    if (this.currentFrameIdx >= this.frames.length - 1) {
+      this.currentFrameIdx = 0;
+    }
+    this.isPlaying = true;
+    this.btnPlay.textContent = '⏸';
+    this.btnPlay.title = 'Pause (Space)';
+  }
+
+  pause() {
+    this.isPlaying = false;
+    this.btnPlay.textContent = '▶';
+    this.btnPlay.title = 'Play (Space)';
+  }
+
+  seekTo(index) {
+    if (this.frames.length === 0) return;
+    this.currentFrameIdx = Math.max(0, Math.min(this.frames.length - 1, index));
+    this.updateUI();
+  }
+
+  stepFrame(delta) {
+    this.pause();
+    this.seekTo(this.currentFrameIdx + delta);
+  }
+
+  updateUI() {
+    if (!this.frames || this.frames.length === 0) return;
+    const currentFrame = this.frames[this.currentFrameIdx];
+    const turn = currentFrame.turn;
+    const maxTurns = this.matchData?.config?.max_turns || 10000;
+    const totalRunners = this.matchData?.total_runners || 10;
+    const activeRunners = currentFrame.active_runners_count ?? Object.keys(currentFrame.runners).length;
+
+    this.slider.value = this.currentFrameIdx;
+    this.currentTurnLabel.textContent = turn;
+    const pct = Math.round((turn / maxTurns) * 100);
+    this.turnPercentLabel.textContent = `${pct}%`;
+
+    this.runnersAliveCount.textContent = `${activeRunners} / ${totalRunners}`;
+    const progressPct = (activeRunners / totalRunners) * 100;
+    this.runnersProgressBar.style.width = `${progressPct}%`;
+  }
+
+  renderLoop(timestamp) {
+    if (!this.lastTimestamp) this.lastTimestamp = timestamp;
+    const deltaMs = timestamp - this.lastTimestamp;
+    this.lastTimestamp = timestamp;
+
+    if (this.isPlaying && this.frames.length > 0) {
+      if (this.playbackSpeed >= 999) {
+        this.currentFrameIdx = Math.min(this.frames.length - 1, this.currentFrameIdx + 10);
+      } else {
+        const framesPerSec = 60 * this.playbackSpeed;
+        const msPerFrame = 1000 / framesPerSec;
+        this.frameAccumulator += deltaMs;
+
+        while (this.frameAccumulator >= msPerFrame) {
+          this.frameAccumulator -= msPerFrame;
+          if (this.currentFrameIdx < this.frames.length - 1) {
+            this.currentFrameIdx++;
+            this.checkAndSpawnParticles(this.frames[this.currentFrameIdx]);
+          } else {
+            if (this.isLooping) {
+              this.currentFrameIdx = 0;
+            } else {
+              this.pause();
+              break;
+            }
+          }
+        }
+      }
+      this.updateUI();
+    }
+
+    this.draw();
+    requestAnimationFrame((ts) => this.renderLoop(ts));
+  }
+
+  checkAndSpawnParticles(frame) {
+    if (!frame.captured_this_turn) return;
+    frame.captured_this_turn.forEach((ev) => {
+      for (let i = 0; i < 20; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.02 + Math.random() * 0.06;
+        this.activeParticles.push({
+          x: ev.x,
+          y: ev.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1.0,
+          color: '#f59e0b',
+        });
+      }
+    });
+  }
+
+  toCanvas(x, y) {
+    const margin = 24;
+    const size = this.canvasSize - margin * 2;
+    const cx = margin + x * size;
+    const cy = margin + (1.0 - y) * size; // (0,0) is bottom-left
+    return { cx, cy, size, margin };
+  }
+
+  draw() {
+    const size = this.canvasSize;
+    const ctx = this.ctx;
+    ctx.clearRect(0, 0, size, size);
+
+    if (!this.frames || this.frames.length === 0) {
+      this.drawEmptyState();
+      return;
+    }
+
+    const currentFrame = this.frames[this.currentFrameIdx];
+    const { margin, size: fieldSize } = this.toCanvas(0, 0);
+
+    // 1. Field Background & Border
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(margin, margin, fieldSize, fieldSize);
+
+    // 2. Grid lines
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 1;
+    for (let g = 1; g < 5; g++) {
+      const gx = margin + (fieldSize * g) / 5;
+      const gy = margin + (fieldSize * g) / 5;
+      ctx.beginPath();
+      ctx.moveTo(gx, margin);
+      ctx.lineTo(gx, margin + fieldSize);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(margin, gy);
+      ctx.lineTo(margin + fieldSize, gy);
+      ctx.stroke();
+    }
+
+    // Border
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(margin, margin, fieldSize, fieldSize);
+
+    // 3. Movement Trails (only for active runners and chasers)
+    if (this.showTrails) {
+      this.drawTrails(fieldSize, currentFrame);
+    }
+
+    // 4. Capture Rings
+    if (this.showCaptureRing) {
+      const capDist = this.matchData?.config?.capture_distance || 0.02;
+      const pixelRadius = capDist * fieldSize;
+
+      ctx.strokeStyle = 'rgba(244, 63, 94, 0.25)';
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.04)';
+      ctx.lineWidth = 1.5;
+
+      for (const [cid, pos] of Object.entries(currentFrame.chasers || {})) {
+        const { cx, cy } = this.toCanvas(pos[0], pos[1]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, pixelRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    // 5. Draw Runners (Cyan)
+    for (const [rid, pos] of Object.entries(currentFrame.runners || {})) {
+      const { cx, cy } = this.toCanvas(pos[0], pos[1]);
+
+      // Outer glow
+      const glowGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 14);
+      glowGrad.addColorStop(0, 'rgba(6, 182, 212, 0.8)');
+      glowGrad.addColorStop(1, 'rgba(6, 182, 212, 0)');
+      ctx.fillStyle = glowGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Entity Body
+      ctx.fillStyle = '#06b6d4';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Label
+      if (this.showLabels) {
+        ctx.fillStyle = '#67e8f9';
+        ctx.font = '10px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`R${rid}`, cx, cy - 9);
+      }
+    }
+
+    // 6. Draw Chasers (Rose)
+    for (const [cid, pos] of Object.entries(currentFrame.chasers || {})) {
+      const { cx, cy } = this.toCanvas(pos[0], pos[1]);
+
+      // Outer glow
+      const glowGrad = ctx.createRadialGradient(cx, cy, 3, cx, cy, 18);
+      glowGrad.addColorStop(0, 'rgba(244, 63, 94, 0.9)');
+      glowGrad.addColorStop(1, 'rgba(244, 63, 94, 0)');
+      ctx.fillStyle = glowGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Entity Body
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Label
+      if (this.showLabels) {
+        ctx.fillStyle = '#fda4af';
+        ctx.font = 'bold 11px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`C${cid}`, cx, cy - 11);
+      }
+    }
+
+    // 7. Render Particles
+    this.renderParticles();
+  }
+
+  drawTrails(fieldSize, currentFrame) {
+    const ctx = this.ctx;
+    const trailLookback = 15;
+    const startIdx = Math.max(0, this.currentFrameIdx - trailLookback);
+
+    // Chasers trails
+    const numChasers = this.matchData?.config?.num_chasers || 5;
+    for (let cid = 0; cid < numChasers; cid++) {
+      ctx.beginPath();
+      let first = true;
+      for (let f = startIdx; f <= this.currentFrameIdx; f++) {
+        const frame = this.frames[f];
+        const pos = frame.chasers?.[cid] || frame.chasers?.[String(cid)];
+        if (pos) {
+          const { cx, cy } = this.toCanvas(pos[0], pos[1]);
+          if (first) {
+            ctx.moveTo(cx, cy);
+            first = false;
+          } else {
+            ctx.lineTo(cx, cy);
+          }
+        }
+      }
+      ctx.strokeStyle = 'rgba(244, 63, 94, 0.4)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Runners trails (ONLY for runners alive in current frame - no leftover tails)
+    const activeRunnerIds = new Set(Object.keys(currentFrame.runners || {}).map((id) => String(id)));
+
+    for (const rid of activeRunnerIds) {
+      ctx.beginPath();
+      let first = true;
+      for (let f = startIdx; f <= this.currentFrameIdx; f++) {
+        const frame = this.frames[f];
+        const pos = frame.runners?.[rid] || frame.runners?.[parseInt(rid, 10)];
+        if (pos) {
+          const { cx, cy } = this.toCanvas(pos[0], pos[1]);
+          if (first) {
+            ctx.moveTo(cx, cy);
+            first = false;
+          } else {
+            ctx.lineTo(cx, cy);
+          }
+        }
+      }
+      ctx.strokeStyle = 'rgba(6, 182, 212, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+  }
+
+  renderParticles() {
+    const ctx = this.ctx;
+    for (let i = this.activeParticles.length - 1; i >= 0; i--) {
+      const p = this.activeParticles[i];
+      p.x += p.vx * 0.016;
+      p.y += p.vy * 0.016;
+      p.life -= 0.03;
+
+      if (p.life <= 0) {
+        this.activeParticles.splice(i, 1);
+        continue;
+      }
+
+      const { cx, cy } = this.toCanvas(p.x, p.y);
+      ctx.fillStyle = `rgba(245, 158, 11, ${p.life})`;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 3 * p.life, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  drawEmptyState() {
+    const ctx = this.ctx;
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '16px Outfit, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Load a match log JSON or drag & drop here to view replay', this.canvasSize / 2, this.canvasSize / 2);
+  }
+
+  takeSnapshot() {
+    const link = document.createElement('a');
+    link.download = `tag_battle_turn_${this.frames[this.currentFrameIdx]?.turn || 0}.png`;
+    link.href = this.canvas.toDataURL('image/png');
+    link.click();
+  }
+}
+
+// Initialize on load
+window.addEventListener('DOMContentLoaded', () => {
+  window.visualizer = new TagBattleVisualizer();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>鬼ごっこアルゴリズム対戦 | 綾瀬川技術室</title>
+    <style>
+      body {
+        max-width: 46rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+      th, td {
+        padding: 0.5rem 0.25rem;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+      }
+      th:first-child, td:first-child,
+      th:nth-child(4), td:nth-child(4) {
+        text-align: right;
+        padding-right: 0.5rem;
+      }
+      td:nth-child(4) {
+        font-variant-numeric: tabular-nums;
+      }
+      th:last-child, td:last-child {
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">綾瀬川技術室</a></p>
+      <h1>鬼ごっこアルゴリズム対戦</h1>
+      <p>『パソコン力バトルだ！！』に掲載した全60試合をブラウザで観戦できます。</p>
+      <p><a href="replays/game_001.html">第1試合を観る</a></p>
+      <h2 id="matches">試合一覧</h2>
+      <table aria-labelledby="matches">
+        <thead>
+          <tr>
+            <th scope="col">シード</th>
+            <th scope="col">鬼</th>
+            <th scope="col">逃走者</th>
+            <th scope="col">終了ターン</th>
+            <th scope="col">リプレイ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0</td>
+            <td>taisa</td>
+            <td>一之瀬このみ</td>
+            <td>336</td>
+            <td><a href="replays/game_001.html" aria-label="シード0、鬼 taisa、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>0</td>
+            <td>taisa</td>
+            <td>鮎</td>
+            <td>10,000</td>
+            <td><a href="replays/game_002.html" aria-label="シード0、鬼 taisa、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>0</td>
+            <td>一之瀬このみ</td>
+            <td>taisa</td>
+            <td>516</td>
+            <td><a href="replays/game_003.html" aria-label="シード0、鬼 一之瀬このみ、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>0</td>
+            <td>一之瀬このみ</td>
+            <td>鮎</td>
+            <td>386</td>
+            <td><a href="replays/game_004.html" aria-label="シード0、鬼 一之瀬このみ、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>0</td>
+            <td>鮎</td>
+            <td>taisa</td>
+            <td>583</td>
+            <td><a href="replays/game_005.html" aria-label="シード0、鬼 鮎、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>0</td>
+            <td>鮎</td>
+            <td>一之瀬このみ</td>
+            <td>1,734</td>
+            <td><a href="replays/game_006.html" aria-label="シード0、鬼 鮎、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>taisa</td>
+            <td>一之瀬このみ</td>
+            <td>1,093</td>
+            <td><a href="replays/game_007.html" aria-label="シード1、鬼 taisa、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>taisa</td>
+            <td>鮎</td>
+            <td>10,000</td>
+            <td><a href="replays/game_008.html" aria-label="シード1、鬼 taisa、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>一之瀬このみ</td>
+            <td>taisa</td>
+            <td>483</td>
+            <td><a href="replays/game_009.html" aria-label="シード1、鬼 一之瀬このみ、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>一之瀬このみ</td>
+            <td>鮎</td>
+            <td>153</td>
+            <td><a href="replays/game_010.html" aria-label="シード1、鬼 一之瀬このみ、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>鮎</td>
+            <td>taisa</td>
+            <td>589</td>
+            <td><a href="replays/game_011.html" aria-label="シード1、鬼 鮎、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>鮎</td>
+            <td>一之瀬このみ</td>
+            <td>1,131</td>
+            <td><a href="replays/game_012.html" aria-label="シード1、鬼 鮎、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>taisa</td>
+            <td>一之瀬このみ</td>
+            <td>277</td>
+            <td><a href="replays/game_013.html" aria-label="シード2、鬼 taisa、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>taisa</td>
+            <td>鮎</td>
+            <td>499</td>
+            <td><a href="replays/game_014.html" aria-label="シード2、鬼 taisa、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>一之瀬このみ</td>
+            <td>taisa</td>
+            <td>634</td>
+            <td><a href="replays/game_015.html" aria-label="シード2、鬼 一之瀬このみ、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>一之瀬このみ</td>
+            <td>鮎</td>
+            <td>202</td>
+            <td><a href="replays/game_016.html" aria-label="シード2、鬼 一之瀬このみ、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>鮎</td>
+            <td>taisa</td>
+            <td>1,408</td>
+            <td><a href="replays/game_017.html" aria-label="シード2、鬼 鮎、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>鮎</td>
+            <td>一之瀬このみ</td>
+            <td>1,258</td>
+            <td><a href="replays/game_018.html" aria-label="シード2、鬼 鮎、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>taisa</td>
+            <td>一之瀬このみ</td>
+            <td>295</td>
+            <td><a href="replays/game_019.html" aria-label="シード3、鬼 taisa、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>taisa</td>
+            <td>鮎</td>
+            <td>166</td>
+            <td><a href="replays/game_020.html" aria-label="シード3、鬼 taisa、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>一之瀬このみ</td>
+            <td>taisa</td>
+            <td>379</td>
+            <td><a href="replays/game_021.html" aria-label="シード3、鬼 一之瀬このみ、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>一之瀬このみ</td>
+            <td>鮎</td>
+            <td>195</td>
+            <td><a href="replays/game_022.html" aria-label="シード3、鬼 一之瀬このみ、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>鮎</td>
+            <td>taisa</td>
+            <td>583</td>
+            <td><a href="replays/game_023.html" aria-label="シード3、鬼 鮎、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>鮎</td>
+            <td>一之瀬このみ</td>
+            <td>1,935</td>
+            <td><a href="replays/game_024.html" aria-label="シード3、鬼 鮎、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>taisa</td>
+            <td>一之瀬このみ</td>
+            <td>440</td>
+            <td><a href="replays/game_025.html" aria-label="シード4、鬼 taisa、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>taisa</td>
+            <td>鮎</td>
+            <td>372</td>
+            <td><a href="replays/game_026.html" aria-label="シード4、鬼 taisa、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>一之瀬このみ</td>
+            <td>taisa</td>
+            <td>549</td>
+            <td><a href="replays/game_027.html" aria-label="シード4、鬼 一之瀬このみ、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>一之瀬このみ</td>
+            <td>鮎</td>
+            <td>275</td>
+            <td><a href="replays/game_028.html" aria-label="シード4、鬼 一之瀬このみ、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>鮎</td>
+            <td>taisa</td>
+            <td>630</td>
+            <td><a href="replays/game_029.html" aria-label="シード4、鬼 鮎、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>鮎</td>
+            <td>一之瀬このみ</td>
+            <td>1,675</td>
+            <td><a href="replays/game_030.html" aria-label="シード4、鬼 鮎、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>taisa</td>
+            <td>一之瀬このみ</td>
+            <td>204</td>
+            <td><a href="replays/game_031.html" aria-label="シード5、鬼 taisa、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>taisa</td>
+            <td>鮎</td>
+            <td>352</td>
+            <td><a href="replays/game_032.html" aria-label="シード5、鬼 taisa、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>一之瀬このみ</td>
+            <td>taisa</td>
+            <td>369</td>
+            <td><a href="replays/game_033.html" aria-label="シード5、鬼 一之瀬このみ、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>一之瀬このみ</td>
+            <td>鮎</td>
+            <td>225</td>
+            <td><a href="replays/game_034.html" aria-label="シード5、鬼 一之瀬このみ、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>鮎</td>
+            <td>taisa</td>
+            <td>591</td>
+            <td><a href="replays/game_035.html" aria-label="シード5、鬼 鮎、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>鮎</td>
+            <td>一之瀬このみ</td>
+            <td>1,461</td>
+            <td><a href="replays/game_036.html" aria-label="シード5、鬼 鮎、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>taisa</td>
+            <td>一之瀬このみ</td>
+            <td>330</td>
+            <td><a href="replays/game_037.html" aria-label="シード6、鬼 taisa、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>taisa</td>
+            <td>鮎</td>
+            <td>495</td>
+            <td><a href="replays/game_038.html" aria-label="シード6、鬼 taisa、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>一之瀬このみ</td>
+            <td>taisa</td>
+            <td>224</td>
+            <td><a href="replays/game_039.html" aria-label="シード6、鬼 一之瀬このみ、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>一之瀬このみ</td>
+            <td>鮎</td>
+            <td>142</td>
+            <td><a href="replays/game_040.html" aria-label="シード6、鬼 一之瀬このみ、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>鮎</td>
+            <td>taisa</td>
+            <td>638</td>
+            <td><a href="replays/game_041.html" aria-label="シード6、鬼 鮎、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>鮎</td>
+            <td>一之瀬このみ</td>
+            <td>1,420</td>
+            <td><a href="replays/game_042.html" aria-label="シード6、鬼 鮎、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>taisa</td>
+            <td>一之瀬このみ</td>
+            <td>2,705</td>
+            <td><a href="replays/game_043.html" aria-label="シード7、鬼 taisa、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>taisa</td>
+            <td>鮎</td>
+            <td>10,000</td>
+            <td><a href="replays/game_044.html" aria-label="シード7、鬼 taisa、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>一之瀬このみ</td>
+            <td>taisa</td>
+            <td>729</td>
+            <td><a href="replays/game_045.html" aria-label="シード7、鬼 一之瀬このみ、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>一之瀬このみ</td>
+            <td>鮎</td>
+            <td>220</td>
+            <td><a href="replays/game_046.html" aria-label="シード7、鬼 一之瀬このみ、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>鮎</td>
+            <td>taisa</td>
+            <td>737</td>
+            <td><a href="replays/game_047.html" aria-label="シード7、鬼 鮎、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>鮎</td>
+            <td>一之瀬このみ</td>
+            <td>2,532</td>
+            <td><a href="replays/game_048.html" aria-label="シード7、鬼 鮎、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>taisa</td>
+            <td>一之瀬このみ</td>
+            <td>315</td>
+            <td><a href="replays/game_049.html" aria-label="シード8、鬼 taisa、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>taisa</td>
+            <td>鮎</td>
+            <td>10,000</td>
+            <td><a href="replays/game_050.html" aria-label="シード8、鬼 taisa、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>一之瀬このみ</td>
+            <td>taisa</td>
+            <td>332</td>
+            <td><a href="replays/game_051.html" aria-label="シード8、鬼 一之瀬このみ、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>一之瀬このみ</td>
+            <td>鮎</td>
+            <td>130</td>
+            <td><a href="replays/game_052.html" aria-label="シード8、鬼 一之瀬このみ、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>鮎</td>
+            <td>taisa</td>
+            <td>562</td>
+            <td><a href="replays/game_053.html" aria-label="シード8、鬼 鮎、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>鮎</td>
+            <td>一之瀬このみ</td>
+            <td>10,000</td>
+            <td><a href="replays/game_054.html" aria-label="シード8、鬼 鮎、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>taisa</td>
+            <td>一之瀬このみ</td>
+            <td>306</td>
+            <td><a href="replays/game_055.html" aria-label="シード9、鬼 taisa、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>taisa</td>
+            <td>鮎</td>
+            <td>10,000</td>
+            <td><a href="replays/game_056.html" aria-label="シード9、鬼 taisa、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>一之瀬このみ</td>
+            <td>taisa</td>
+            <td>556</td>
+            <td><a href="replays/game_057.html" aria-label="シード9、鬼 一之瀬このみ、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>一之瀬このみ</td>
+            <td>鮎</td>
+            <td>206</td>
+            <td><a href="replays/game_058.html" aria-label="シード9、鬼 一之瀬このみ、逃走者 鮎 の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>鮎</td>
+            <td>taisa</td>
+            <td>479</td>
+            <td><a href="replays/game_059.html" aria-label="シード9、鬼 鮎、逃走者 taisa の試合を観る">観る</a></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>鮎</td>
+            <td>一之瀬このみ</td>
+            <td>1,425</td>
+            <td><a href="replays/game_060.html" aria-label="シード9、鬼 鮎、逃走者 一之瀬このみ の試合を観る">観る</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p><a href="https://github.com/ayasegawa-tech/pc-power-battle/tree/main/tag-battle">鬼ごっこのコード・データ</a></p>
+    </main>
+  </body>
+</html>
